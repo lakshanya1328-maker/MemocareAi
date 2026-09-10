@@ -1,0 +1,22 @@
+Backend/venv/
+Backend/__pycache__/
+*.pyc
+
+Frontend/node_modules/
+node_modules/
+Frontend/dist/
+
+.env
+.env.*
+!.env.example
+
+Dataset/
+Backend/Dataset/
+
+.vscode/
+.idea/
+__pycache__/
+
+# Local uploads and generated files
+Backend/uploads/
+Backend/temp_uploads/

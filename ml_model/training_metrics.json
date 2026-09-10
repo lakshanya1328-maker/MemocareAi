@@ -1,0 +1,27 @@
+{
+  "classes": [
+    "MildDemented",
+    "ModerateDemented",
+    "NonDemented",
+    "VeryMildDemented"
+  ],
+  "image_size": [
+    224,
+    224
+  ],
+  "class_counts": {
+    "MildDemented": 10000,
+    "ModerateDemented": 10000,
+    "NonDemented": 12800,
+    "VeryMildDemented": 11200
+  },
+  "class_weight": {
+    "0": 1.1,
+    "1": 1.1,
+    "2": 0.859375,
+    "3": 0.9821428571428571
+  },
+  "best_validation_accuracy": 0.03329545632004738,
+  "final_validation_loss": 2.2205190658569336,
+  "epochs_completed": 6
+}
