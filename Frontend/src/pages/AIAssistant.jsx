@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import BrandMark from "../BrandMark";
 
 const API_BASE_URL = "http://127.0.0.1:8000";
 const ASSISTANT_TIMEOUT_MS = 8000;
@@ -220,7 +221,7 @@ function AIAssistant() {
                 marginBottom: "10px"
               }}
             >
-              🧠
+              <BrandMark className="brand-mark-large" />
             </div>
 
             <h1

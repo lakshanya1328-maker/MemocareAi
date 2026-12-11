@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import BrandMark from "../BrandMark";
 
 function Registration() {
   const navigate = useNavigate();
@@ -53,7 +54,8 @@ function Registration() {
               fontSize: "32px"
             }}
           >
-            🧠 MemoCare AI
+            <BrandMark className="brand-mark-heading" />
+            MemoCare AI
           </h1>
 
           <p

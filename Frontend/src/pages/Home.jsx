@@ -1,4 +1,5 @@
 import { useNavigate } from "react-router-dom";
+import BrandMark from "../BrandMark";
 
 function Home() {
   const navigate = useNavigate();
@@ -21,7 +22,9 @@ function Home() {
           className="logo clickable"
           onClick={() => navigate("/")}
         >
-          <span className="logo-icon">🧠</span>
+          <span className="logo-icon">
+            <BrandMark />
+          </span>
           <span>MemoCare AI</span>
         </div>
 
@@ -35,9 +38,13 @@ function Home() {
 
           <button
             className="nav-link"
-            onClick={() => navigate("/upload-mri")}
+            onClick={() =>
+              document
+                .getElementById("how-it-works")
+                ?.scrollIntoView({ behavior: "smooth" })
+            }
           >
-            MRI Analysis
+            How it works
           </button>
 
           <button
@@ -58,138 +65,59 @@ function Home() {
             AI-POWERED MEMORY CARE
           </div>
 
-          <h1>
-            Supporting Memory.
-            <br />
-            Connecting Lives.
-          </h1>
+          <div className="hero-copy">
+            <h1>
+              Supporting Memory.
+              <br />
+              <span className="hero-highlight">Connecting Lives.</span>
+            </h1>
 
-          <p>
-            MemoCare AI helps support people with memory challenges
-            through AI-assisted MRI analysis, personalized memory
-            management, family connections and daily care support.
-          </p>
+            <p>
+              MemoCare AI helps support people with memory challenges
+              through AI-assisted MRI analysis, personalized memory
+              management, family connections and daily care support.
+            </p>
 
-          <div className="hero-buttons">
-            <button
-              className="primary-button"
-              onClick={() => navigate("/upload-mri")}
-            >
-              Analyze MRI with AI
-            </button>
+            <div className="hero-buttons">
+              <button
+                className="primary-button"
+                onClick={() => navigate("/upload-mri")}
+              >
+                Analyze MRI with AI
+              </button>
 
-            <button
-              className="secondary-button"
-              onClick={() => navigate("/register")}
-            >
-              Get Started
-            </button>
+              <button
+                className="secondary-button"
+                onClick={() => navigate("/register")}
+              >
+                Get Started
+              </button>
+            </div>
           </div>
         </div>
-      </section>
 
-      {/* FEATURES SECTION */}
-      <section className="features-section">
-        <div className="section-heading">
-          <span className="section-tag">
-            MEMOCARE FEATURES
-          </span>
-
-          <h2>
-            Everything needed for better memory support
-          </h2>
-
-          <p>
-            A simple and supportive platform designed to help patients,
-            caregivers and families stay connected.
-          </p>
-        </div>
-
-        <div className="features-grid">
-
-          {/* FEATURE 1 */}
-          <div className="feature-card">
-            <div className="feature-icon">
-              🧠
-            </div>
-
-            <h3>
-              AI MRI Analysis
-            </h3>
-
-            <p>
-              AI-assisted MRI classification helps provide insights
-              that can support personalized memory care.
-            </p>
-
-            <button
-              className="feature-link"
-              onClick={() => navigate("/upload-mri")}
-            >
-              Analyze MRI →
-            </button>
+        <div className="hero-visual" aria-hidden="true">
+          <div className="hero-orbit hero-orbit-back" />
+          <div className="hero-orbit hero-orbit-front" />
+          <div className="hero-orb">
+            <BrandMark />
           </div>
-
-          {/* FEATURE 2 */}
-          <div className="feature-card">
-            <div className="feature-icon">
-              💗
-            </div>
-
-            <h3>
-              Personalized Care
-            </h3>
-
-            <p>
-              Create a personalized profile including memories,
-              routines, important people and meaningful places.
-            </p>
-
-            <button
-              className="feature-link"
-              onClick={() => navigate("/register")}
-            >
-              Create Profile →
-            </button>
+          <div className="hero-glass-card">
+            <span className="hero-card-kicker">MEMOCARE AI</span>
+            <strong>Care, made personal.</strong>
+            <span className="hero-card-caption">A little more connected, every day.</span>
+            <span className="hero-card-indicator">
+              <i />
+              Here for your family
+            </span>
           </div>
-
-          {/* FEATURE 3 */}
-          <div className="feature-card">
-            <div className="feature-icon">
-              👨‍👩‍👧
-            </div>
-
-            <h3>
-              Family Support
-            </h3>
-
-            <p>
-              Keep important people, favourite activities and
-              meaningful memories connected in one secure place.
-            </p>
-
-            <button
-              className="feature-link"
-              onClick={() => {
-                const patientId =
-                  localStorage.getItem("memoCarePatientId");
-
-                if (patientId) {
-                  navigate("/dashboard");
-                } else {
-                  navigate("/register");
-                }
-              }}
-            >
-              Explore MemoCare →
-            </button>
-          </div>
-
+          <span className="hero-sparkle hero-sparkle-one">✦</span>
+          <span className="hero-sparkle hero-sparkle-two">✧</span>
         </div>
       </section>
 
       {/* HOW IT WORKS */}
-      <section className="how-section">
+      <section className="how-section" id="how-it-works">
         <div className="section-heading">
           <span className="section-tag">
             HOW IT WORKS
@@ -249,42 +177,11 @@ function Home() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="home-cta">
-        <div className="cta-content">
-          <div>
-            <h2>
-              Start your personalized memory care journey
-            </h2>
-
-            <p>
-              MemoCare AI brings memory support, family connection
-              and personalized care together.
-            </p>
-          </div>
-
-          <button
-            className="primary-button cta-button"
-            onClick={() => {
-              const patientId =
-                localStorage.getItem("memoCarePatientId");
-
-              if (patientId) {
-                navigate("/dashboard");
-              } else {
-                navigate("/register");
-              }
-            }}
-          >
-            Open MemoCare
-          </button>
-        </div>
-      </section>
-
       {/* FOOTER */}
       <footer className="footer">
         <div className="footer-logo">
-          🧠 MemoCare AI
+          <BrandMark className="brand-mark-footer" />
+          <span>MemoCare AI</span>
         </div>
 
         <p>

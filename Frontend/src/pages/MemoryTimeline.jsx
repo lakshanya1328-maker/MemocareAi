@@ -6,6 +6,7 @@ import {
 import {
   useNavigate
 } from "react-router-dom";
+import BrandMark from "../BrandMark";
 
 const API_BASE_URL = "http://127.0.0.1:8000";
 
@@ -138,7 +139,8 @@ function MemoryTimeline() {
             navigate("/dashboard")
           }
         >
-          🧠 MemoCare AI
+          <BrandMark />
+          MemoCare AI
         </div>
 
 

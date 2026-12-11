@@ -1,11 +1,14 @@
+import os
 import re
 import io
+import base64
 import shutil
 import hashlib
 import secrets
 import json
 import urllib.parse
 import urllib.request
+import urllib.error
 import math
 
 from pathlib import Path
@@ -26,7 +29,7 @@ from fastapi import (
 from fastapi.responses import FileResponse, StreamingResponse
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from reportlab.lib import colors
 from reportlab.lib.pagesizes import letter
 from reportlab.lib.styles import getSampleStyleSheet
@@ -637,6 +640,92 @@ def test_database():
 # MRI PREDICTION
 # ==================================================
 
+def generate_gradcam(input_tensor, predicted_index):
+    base_model = model.layers[0]
+    feature_extractor = tf.keras.Model(
+        inputs=base_model.input,
+        outputs=base_model.get_layer("out_relu").output
+    )
+
+    with tf.GradientTape() as tape:
+        feature_maps = feature_extractor(
+            input_tensor,
+            training=False
+        )
+        tape.watch(feature_maps)
+
+        predictions = feature_maps
+        for layer in model.layers[1:]:
+            predictions = layer(
+                predictions,
+                training=False
+            )
+
+        class_score = predictions[:, predicted_index]
+
+    gradients = tape.gradient(
+        class_score,
+        feature_maps
+    )
+
+    if gradients is None:
+        raise ValueError("Unable to calculate Grad-CAM for this model.")
+
+    channel_weights = tf.reduce_mean(
+        gradients,
+        axis=(1, 2)
+    )
+    cam = tf.reduce_sum(
+        feature_maps[0] * channel_weights[0],
+        axis=-1
+    )
+    cam = tf.maximum(cam, 0)
+    cam_max = tf.reduce_max(cam)
+    cam = tf.math.divide_no_nan(cam, cam_max).numpy()
+
+    heatmap = Image.fromarray(
+        np.uint8(cam * 255)
+    ).resize(
+        (224, 224),
+        Image.Resampling.BILINEAR
+    )
+    heatmap_array = np.asarray(
+        heatmap,
+        dtype=np.float32
+    ) / 255.0
+
+    heatmap_rgb = np.stack((
+        np.clip(1.5 - np.abs(4 * heatmap_array - 3), 0, 1),
+        np.clip(1.5 - np.abs(4 * heatmap_array - 2), 0, 1),
+        np.clip(1.5 - np.abs(4 * heatmap_array - 1), 0, 1)
+    ), axis=-1) * 255
+
+    original_rgb = np.asarray(
+        Image.fromarray(
+            np.uint8(input_tensor[0].numpy() * 255)
+        ).convert("RGB"),
+        dtype=np.float32
+    )
+    opacity = (heatmap_array * 0.45)[..., np.newaxis]
+    overlay = (
+        original_rgb * (1 - opacity)
+        + heatmap_rgb * opacity
+    ).clip(0, 255).astype(np.uint8)
+
+    return Image.fromarray(overlay)
+
+
+def image_data_uri(image, image_format):
+    buffer = io.BytesIO()
+    image.save(buffer, format=image_format)
+    encoded_image = base64.b64encode(
+        buffer.getvalue()
+    ).decode("ascii")
+    media_type = image_format.lower()
+
+    return f"data:image/{media_type};base64,{encoded_image}"
+
+
 @app.post("/predict-mri")
 async def predict_mri(
     file: UploadFile = File(...)
@@ -807,6 +896,26 @@ async def predict_mri(
             )
         }
 
+        gradcam_overlay = generate_gradcam(
+            tf.convert_to_tensor(image_array),
+            predicted_index
+        )
+        original_image = Image.fromarray(
+            np.uint8(image_array[0] * 255)
+        )
+        display_class = {
+            "MildDemented": "mild dementia",
+            "ModerateDemented": "moderate dementia",
+            "NonDemented": "non-demented",
+            "VeryMildDemented": "very mild dementia"
+        }.get(predicted_class, predicted_class)
+        explanation = (
+            f"The model most strongly matched the {display_class} "
+            f"category ({confidence:.2f}% confidence). Colored regions "
+            "highlight image areas that contributed most to this "
+            "classification; they are not a diagnosis or a lesion finding."
+        )
+
         # ==========================================
         # MODERATE -> REFER TO DOCTOR
         # OTHER THREE -> ALLOW REGISTER / LOGIN
@@ -851,6 +960,15 @@ async def predict_mri(
             "all_probabilities":
                 all_probabilities,
 
+            "original_image":
+                image_data_uri(original_image, "JPEG"),
+
+            "gradcam_image":
+                image_data_uri(gradcam_overlay, "PNG"),
+
+            "explanation":
+                explanation,
+
             "eligible_for_registration":
                 eligible_for_registration,
 
@@ -868,6 +986,139 @@ async def predict_mri(
             status_code=500,
             detail=str(e)
         )
+
+
+# ==================================================
+# DOCTOR SEARCH
+# ==================================================
+
+class DoctorSearchRequest(BaseModel):
+    district: str = Field(..., min_length=2, max_length=100)
+    state: Optional[str] = Field(None, max_length=100)
+
+
+@app.post("/doctors/search")
+def search_doctors(location: DoctorSearchRequest):
+    api_key = os.getenv("GOOGLE_PLACES_API_KEY")
+
+    if not api_key:
+        raise HTTPException(
+            status_code=503,
+            detail=(
+                "Doctor search is not configured. Set "
+                "GOOGLE_PLACES_API_KEY in the backend environment."
+            )
+        )
+
+    district = " ".join(location.district.split())
+    state = " ".join((location.state or "").split())
+
+    if not district:
+        raise HTTPException(
+            status_code=422,
+            detail="Please enter a district or city."
+        )
+
+    search_location = ", ".join(
+        part
+        for part in (district, state)
+        if part
+    )
+    request_payload = json.dumps({
+        "textQuery": (
+            "neurologist Alzheimer's disease dementia specialist in "
+            f"{search_location}"
+        ),
+        "maxResultCount": 10,
+        "languageCode": "en"
+    }).encode("utf-8")
+    request = urllib.request.Request(
+        "https://places.googleapis.com/v1/places:searchText",
+        data=request_payload,
+        headers={
+            "Content-Type": "application/json",
+            "X-Goog-Api-Key": api_key,
+            "X-Goog-FieldMask": (
+                "places.id,"
+                "places.displayName,"
+                "places.formattedAddress,"
+                "places.nationalPhoneNumber,"
+                "places.websiteUri,"
+                "places.rating,"
+                "places.userRatingCount,"
+                "places.googleMapsUri"
+            )
+        },
+        method="POST"
+    )
+
+    try:
+        with urllib.request.urlopen(request, timeout=15) as response:
+            places_response = json.loads(
+                response.read().decode("utf-8")
+            )
+    except urllib.error.HTTPError as error:
+        print(f"Google Places returned HTTP {error.code}.")
+        raise HTTPException(
+            status_code=502,
+            detail=(
+                "The doctor listings service could not complete the search. "
+                "Please try again later."
+            )
+        ) from error
+    except urllib.error.URLError as error:
+        print(f"Google Places connection failed: {error.reason}")
+        raise HTTPException(
+            status_code=502,
+            detail=(
+                "Unable to connect to the doctor listings service. "
+                "Please try again later."
+            )
+        ) from error
+    except json.JSONDecodeError as error:
+        raise HTTPException(
+            status_code=502,
+            detail="The doctor listings service returned an invalid response."
+        ) from error
+
+    raw_places = places_response.get("places", [])
+    if not isinstance(raw_places, list):
+        raise HTTPException(
+            status_code=502,
+            detail="The doctor listings service returned an invalid response."
+        )
+
+    providers = []
+    for place in raw_places:
+        if not isinstance(place, dict):
+            continue
+
+        display_name = place.get("displayName")
+        name = (
+            display_name.get("text")
+            if isinstance(display_name, dict)
+            else None
+        )
+        address = place.get("formattedAddress")
+
+        if not name or not address:
+            continue
+
+        providers.append({
+            "id": place.get("id"),
+            "name": name,
+            "address": address,
+            "phone": place.get("nationalPhoneNumber"),
+            "website": place.get("websiteUri"),
+            "rating": place.get("rating"),
+            "review_count": place.get("userRatingCount", 0),
+            "maps_url": place.get("googleMapsUri")
+        })
+
+    return {
+        "search_location": search_location,
+        "providers": providers
+    }
 
 
 # ==================================================
@@ -3145,6 +3396,7 @@ def delete_medicine(
 
         "status":
             "success",
+            
 
         "message":
             "Medicine deleted successfully"

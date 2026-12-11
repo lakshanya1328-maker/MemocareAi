@@ -173,6 +173,7 @@ function MemoryGame() {
 
   return (
     <div
+      className="memory-game-page"
       style={{
         minHeight: "100vh",
         background: "#f4f8f7",

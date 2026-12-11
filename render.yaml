@@ -10,3 +10,5 @@ services:
         sync: false
       - key: FRONTEND_URL
         sync: false
+      - key: GOOGLE_PLACES_API_KEY
+        sync: false

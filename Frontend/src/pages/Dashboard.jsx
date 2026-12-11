@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import BrandMark from "../BrandMark";
 
 function Dashboard() {
   const navigate = useNavigate();
@@ -943,6 +944,9 @@ function Dashboard() {
             navigate("/dashboard")
           }
           style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "10px",
             fontSize: "22px",
             fontWeight: "bold",
             color: "#24756f",
@@ -950,7 +954,8 @@ function Dashboard() {
             cursor: "pointer"
           }}
         >
-          🧠 MemoCare AI
+          <BrandMark />
+          MemoCare AI
         </div>
 
         <div

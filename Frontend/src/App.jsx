@@ -18,6 +18,7 @@ import Home from "./pages/Home";
 
 import MRIUpload from "./pages/MRIUpload";
 import PredictionResult from "./pages/PredictionResult";
+import DoctorFinder from "./pages/DoctorFinder";
 
 
 // ==========================================
@@ -99,6 +100,7 @@ import Profile from "./pages/Profile";
 // ==========================================
 
 import "./App.css";
+import "./Premium.css";
 
 
 
@@ -133,6 +135,11 @@ function App() {
         <Route
           path="/prediction-result"
           element={<PredictionResult />}
+        />
+
+        <Route
+          path="/find-doctor"
+          element={<DoctorFinder />}
         />
 
 

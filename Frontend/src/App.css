@@ -1065,6 +1065,269 @@ button {
   line-height: 1.6;
 }
 
+.prediction-page {
+  min-height: 100vh;
+  background: #f7faf9;
+}
+
+.prediction-content {
+  width: min(100% - 40px, 900px);
+  margin: 0 auto;
+  padding: 56px 0 64px;
+}
+
+.prediction-header {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.prediction-header h1 {
+  margin: 8px 0 10px;
+  color: #164e63;
+  font-size: 36px;
+}
+
+.prediction-header > p:last-child {
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.prediction-summary {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 26px;
+  border: 1px solid #cce9e2;
+  border-radius: 16px;
+  background: #f0faf7;
+}
+
+.prediction-summary.is-alert {
+  border-color: #f4c9c4;
+  background: #fff5f4;
+}
+
+.prediction-icon {
+  font-size: 34px;
+}
+
+.prediction-summary-text {
+  flex: 1;
+}
+
+.prediction-summary-text p,
+.prediction-confidence span {
+  display: block;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.prediction-summary-text h2 {
+  margin-top: 5px;
+  color: #24756f;
+  font-size: 23px;
+}
+
+.prediction-summary.is-alert h2 {
+  color: #b9382d;
+}
+
+.prediction-confidence {
+  text-align: right;
+}
+
+.prediction-confidence strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #164e63;
+  font-size: 20px;
+}
+
+.explainability-card {
+  margin-top: 22px;
+  padding: 26px;
+  border: 1px solid #e1e9e7;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+}
+
+.explainability-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.explainability-heading h2 {
+  margin-top: 5px;
+  color: #164e63;
+  font-size: 22px;
+}
+
+.heatmap-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #64748b;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.heatmap-key span {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #ed553f;
+  box-shadow: 0 0 0 4px #fff0ed;
+}
+
+.scan-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.scan-figure {
+  overflow: hidden;
+  border: 1px solid #dce5e3;
+  border-radius: 12px;
+  background: #0f172a;
+}
+
+.scan-figure img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+
+.scan-figure figcaption {
+  padding: 12px 14px;
+  background: #ffffff;
+  color: #334155;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.prediction-explanation {
+  margin-top: 18px;
+  padding: 15px 17px;
+  border-left: 3px solid #0f766e;
+  border-radius: 4px 10px 10px 4px;
+  background: #f0fdfa;
+  color: #475569;
+  line-height: 1.65;
+}
+
+.explanation-unavailable h2 {
+  color: #164e63;
+  font-size: 19px;
+}
+
+.explanation-unavailable p {
+  margin-top: 7px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.prediction-disclaimer {
+  margin: 20px 4px;
+  color: #64748b;
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.prediction-action {
+  margin-top: 20px;
+  padding: 24px;
+  border: 1px solid #e1e9e7;
+  border-radius: 16px;
+  background: #ffffff;
+  text-align: center;
+}
+
+.prediction-action h2 {
+  color: #24756f;
+  font-size: 21px;
+}
+
+.prediction-action.is-alert h2 {
+  color: #b9382d;
+}
+
+.prediction-action > p {
+  margin: 10px auto 0;
+  color: #56636c;
+  line-height: 1.65;
+}
+
+.prediction-action .primary-button {
+  margin-top: 18px;
+}
+
+.prediction-action .prediction-footnote {
+  margin-top: 18px;
+  color: #777;
+  font-size: 13px;
+}
+
+.prediction-back-link {
+  display: block;
+  margin: 22px auto 0;
+  padding: 8px;
+  border: 0;
+  background: transparent;
+  color: #64748b;
+}
+
+.prediction-back-link:hover {
+  color: #0f766e;
+}
+
+@media (max-width: 650px) {
+  .prediction-content {
+    width: min(100% - 28px, 900px);
+    padding: 38px 0 48px;
+  }
+
+  .prediction-header h1 {
+    font-size: 30px;
+  }
+
+  .prediction-summary {
+    gap: 12px;
+    padding: 18px;
+  }
+
+  .prediction-summary-text h2 {
+    font-size: 18px;
+  }
+
+  .prediction-confidence strong {
+    font-size: 17px;
+  }
+
+  .explainability-card {
+    padding: 18px;
+  }
+
+  .explainability-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .explainability-heading h2 {
+    font-size: 20px;
+  }
+
+  .scan-comparison {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 
 /* =========================================
    TABLET RESPONSIVE

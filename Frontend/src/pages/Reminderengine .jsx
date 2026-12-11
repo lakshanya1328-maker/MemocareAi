@@ -139,7 +139,7 @@ function ReminderEngine() {
         if (!loggedToday) {
           firedKeysRef.current.add(memoryFireKey);
 
-          const title = "🧠 MemoCare";
+          const title = "MemoCare";
           const body =
             "You haven't saved a memory today. Want to add one?";
 

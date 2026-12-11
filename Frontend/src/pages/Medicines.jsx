@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import BrandMark from "../BrandMark";
 
 function Medicines() {
   const navigate = useNavigate();
@@ -718,7 +719,8 @@ function Medicines() {
               "pointer"
           }}
         >
-          🧠 MemoCare AI
+          <BrandMark />
+          MemoCare AI
         </div>
 
 

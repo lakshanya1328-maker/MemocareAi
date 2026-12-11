@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import BrandMark from "../BrandMark";
 
 const API_BASE_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
@@ -76,7 +77,8 @@ function MRIUpload() {
         throw new Error("The MRI service returned an incomplete result.");
       }
 
-      localStorage.setItem("memoCarePrediction", JSON.stringify(data));
+      sessionStorage.setItem("memoCarePrediction", JSON.stringify(data));
+      localStorage.removeItem("memoCarePrediction");
 
       navigate("/prediction-result");
 
@@ -114,7 +116,7 @@ function MRIUpload() {
           onClick={() => navigate("/")}
         >
           <span className="logo-icon">
-            🧠
+            <BrandMark />
           </span>
 
           <span>
@@ -238,7 +240,7 @@ function MRIUpload() {
           >
             {loading
               ? "Analyzing MRI..."
-              : "🧠 Analyze MRI with AI"
+              : <><BrandMark className="brand-mark-button" /> Analyze MRI with AI</>
             }
           </button>
 

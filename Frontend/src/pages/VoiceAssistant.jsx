@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import BrandMark from "../BrandMark";
 
 function VoiceAssistant() {
   const navigate = useNavigate();
@@ -410,7 +411,8 @@ function VoiceAssistant() {
                   fontSize: "22px"
                 }}
               >
-                🧠 MemoCare AI
+                  <BrandMark className="brand-mark-heading" />
+                  MemoCare AI
               </h3>
 
               <p

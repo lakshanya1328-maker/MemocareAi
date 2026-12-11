@@ -1,316 +1,197 @@
 import { useNavigate } from "react-router-dom";
+import BrandMark from "../BrandMark";
+
+const PREDICTION_LABELS = {
+  MildDemented: "Mild dementia",
+  ModerateDemented: "Moderate dementia",
+  NonDemented: "Non-demented",
+  VeryMildDemented: "Very mild dementia"
+};
+
+function readPrediction() {
+  try {
+    const savedPrediction =
+      sessionStorage.getItem("memoCarePrediction") ||
+      localStorage.getItem("memoCarePrediction");
+
+    return savedPrediction ? JSON.parse(savedPrediction) : null;
+  } catch (error) {
+    console.error("Error reading MRI prediction:", error);
+    return null;
+  }
+}
 
 function PredictionResult() {
   const navigate = useNavigate();
+  const predictionData = readPrediction();
+  const prediction = predictionData?.prediction || "";
+  const predictionLabel = PREDICTION_LABELS[prediction] || prediction;
+  const confidence = predictionData?.confidence ?? null;
 
-  // Get MRI prediction saved from MRIUpload.jsx
-  const savedPrediction = localStorage.getItem(
-    "memoCarePrediction"
-  );
-
-  let predictionData = null;
-
-  try {
-    predictionData = savedPrediction
-      ? JSON.parse(savedPrediction)
-      : null;
-  } catch (error) {
-    console.error(
-      "Error reading MRI prediction:",
-      error
-    );
-  }
-
-  const prediction =
-    predictionData?.prediction || "";
-
-  const confidence =
-    predictionData?.confidence ?? null;
-
-  // Normalize prediction
   const normalizedPrediction = prediction
     .toLowerCase()
     .replace(/\s/g, "");
-
-  const isModerate =
-    normalizedPrediction === "moderatedemented";
-
-  const isAllowed =
-    normalizedPrediction === "nondemented" ||
-    normalizedPrediction === "verymilddemented" ||
-    normalizedPrediction === "milddemented";
-
-  const handleContinue = () => {
-    if (isAllowed) {
-      navigate("/register/patient");
-    }
-  };
-
-  const handleConsultDoctor = () => {
-    alert(
-      "Based on the MRI analysis, please consult a qualified neurologist or healthcare professional for further evaluation."
-    );
-  };
+  const isModerate = normalizedPrediction === "moderatedemented";
+  const isAllowed = [
+    "nondemented",
+    "verymilddemented",
+    "milddemented"
+  ].includes(normalizedPrediction);
 
   const handleUploadAgain = () => {
-    localStorage.removeItem(
-      "memoCarePrediction"
-    );
-
+    sessionStorage.removeItem("memoCarePrediction");
+    localStorage.removeItem("memoCarePrediction");
     navigate("/upload-mri");
   };
 
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        background: "#f4f8f7",
-        fontFamily: "Arial, Helvetica, sans-serif",
-        padding: "20px",
-        boxSizing: "border-box"
-      }}
-    >
-      <div
-        style={{
-          width: "100%",
-          maxWidth: "600px",
-          background: "white",
-          padding: "40px",
-          borderRadius: "20px",
-          boxShadow:
-            "0 10px 35px rgba(0,0,0,0.08)",
-          textAlign: "center"
-        }}
-      >
-        {/* ICON */}
-
-        <div
-          style={{
-            fontSize: "55px"
-          }}
-        >
-          {isModerate ? "⚠️" : "🧠"}
+    <div className="prediction-page">
+      <nav className="navbar">
+        <div className="logo clickable" onClick={() => navigate("/")}>
+          <span className="logo-icon">
+            <BrandMark />
+          </span>
+          <span>MemoCare AI</span>
         </div>
-
-        {/* TITLE */}
-
-        <h1
-          style={{
-            color: isModerate
-              ? "#c0392b"
-              : "#24756f",
-            marginTop: "10px"
-          }}
-        >
-          MRI Analysis Result
-        </h1>
-
-        {/* RESULT CARD */}
-
-        <div
-          style={{
-            marginTop: "25px",
-            padding: "25px",
-            background: isModerate
-              ? "#fff3f2"
-              : "#f0faf7",
-            borderRadius: "15px"
-          }}
-        >
-          <p
-            style={{
-              color: "#6b7a82",
-              marginBottom: "10px"
-            }}
-          >
-            AI Prediction
-          </p>
-
-          <h2
-            style={{
-              color: isModerate
-                ? "#c0392b"
-                : "#24756f",
-              margin: 0
-            }}
-          >
-            {prediction ||
-              "Prediction not available"}
-          </h2>
-
-          {confidence !== null && (
-            <p
-              style={{
-                marginTop: "15px",
-                color: "#56636c"
-              }}
-            >
-              Confidence: {confidence}%
-            </p>
-          )}
-        </div>
-
-        {/* MODERATE DEMENTED */}
-
-        {isModerate && (
-          <div
-            style={{
-              marginTop: "30px"
-            }}
-          >
-            <h2
-              style={{
-                color: "#c0392b"
-              }}
-            >
-              Please Consult a Doctor
-            </h2>
-
-            <p
-              style={{
-                color: "#56636c",
-                lineHeight: "1.7"
-              }}
-            >
-              The MRI analysis indicates Moderate Dementia.
-              Please consult a qualified neurologist or
-              healthcare professional for further
-              evaluation.
-            </p>
-
-            <button
-              onClick={handleConsultDoctor}
-              style={{
-                marginTop: "20px",
-                padding: "15px 25px",
-                border: "none",
-                borderRadius: "10px",
-                background: "#c0392b",
-                color: "white",
-                fontSize: "16px",
-                fontWeight: "bold",
-                cursor: "pointer"
-              }}
-            >
-              Consult a Doctor
-            </button>
-
-            <p
-              style={{
-                marginTop: "20px",
-                color: "#777",
-                fontSize: "13px"
-              }}
-            >
-              Access to the MemoCare patient dashboard
-              is currently unavailable for this result.
-            </p>
-          </div>
-        )}
-
-        {/* ALLOWED PREDICTIONS */}
-
-        {isAllowed && (
-          <div
-            style={{
-              marginTop: "30px"
-            }}
-          >
-            <h2
-              style={{
-                color: "#24756f"
-              }}
-            >
-              You Can Continue to MemoCare
-            </h2>
-
-            <p
-              style={{
-                color: "#56636c",
-                lineHeight: "1.7"
-              }}
-            >
-              MemoCare can provide memory support,
-              reminders, familiar memories and caregiver
-              assistance.
-            </p>
-
-            <button
-              onClick={handleContinue}
-              style={{
-                marginTop: "20px",
-                padding: "15px 30px",
-                border: "none",
-                borderRadius: "10px",
-                background: "#24756f",
-                color: "white",
-                fontSize: "16px",
-                fontWeight: "bold",
-                cursor: "pointer"
-              }}
-            >
-              Continue to Registration →
-            </button>
-          </div>
-        )}
-
-        {/* INVALID / UNKNOWN */}
-
-        {!isAllowed && !isModerate && (
-          <div
-            style={{
-              marginTop: "30px"
-            }}
-          >
-            <p
-              style={{
-                color: "#c0392b",
-                lineHeight: "1.6"
-              }}
-            >
-              Unable to determine a valid prediction.
-              Please upload the MRI image again.
-            </p>
-
-            <button
-              onClick={handleUploadAgain}
-              style={{
-                marginTop: "15px",
-                padding: "14px 25px",
-                border: "none",
-                borderRadius: "10px",
-                background: "#24756f",
-                color: "white",
-                fontSize: "16px",
-                cursor: "pointer"
-              }}
-            >
-              Upload MRI Again
-            </button>
-          </div>
-        )}
-
-        {/* BACK */}
-
         <button
-          onClick={() =>
-            navigate("/upload-mri")
-          }
-          style={{
-            marginTop: "30px",
-            border: "none",
-            background: "transparent",
-            color: "#6b7a82",
-            cursor: "pointer",
-            fontSize: "14px"
-          }}
+          type="button"
+          className="secondary-button"
+          onClick={() => navigate("/upload-mri")}
         >
           ← Back to MRI Upload
         </button>
-      </div>
+      </nav>
+
+      <main className="prediction-content">
+        <header className="prediction-header">
+          <p className="tag">AI MRI ANALYSIS</p>
+          <h1>MRI Analysis Result</h1>
+          <p>Review the model prediction and the image regions that influenced it.</p>
+        </header>
+
+        <section className={`prediction-summary${isModerate ? " is-alert" : ""}`}>
+          <span className="prediction-icon" aria-hidden="true">
+            {isModerate ? "⚠️" : "🧠"}
+          </span>
+          <div className="prediction-summary-text">
+            <p>AI prediction</p>
+            <h2>{predictionLabel || "Prediction not available"}</h2>
+          </div>
+          {confidence !== null && (
+            <p className="prediction-confidence">
+              <strong>{confidence}%</strong>
+              <span>model confidence</span>
+            </p>
+          )}
+        </section>
+
+        {predictionData?.original_image && predictionData?.gradcam_image ? (
+          <section className="explainability-card" aria-labelledby="explanation-title">
+            <div className="explainability-heading">
+              <div>
+                <p className="tag">EXPLAINABLE AI</p>
+                <h2 id="explanation-title">What influenced this result?</h2>
+              </div>
+              <span className="heatmap-key">
+                <span aria-hidden="true" />
+                Higher model attention
+              </span>
+            </div>
+
+            <div className="scan-comparison">
+              <figure className="scan-figure">
+                <img
+                  src={predictionData.original_image}
+                  alt="Original MRI scan analyzed by the model"
+                />
+                <figcaption>Original MRI scan</figcaption>
+              </figure>
+              <figure className="scan-figure">
+                <img
+                  src={predictionData.gradcam_image}
+                  alt="Grad-CAM overlay highlighting regions that influenced the prediction"
+                />
+                <figcaption>Grad-CAM attention overlay</figcaption>
+              </figure>
+            </div>
+
+            <p className="prediction-explanation">
+              {predictionData.explanation ||
+                "The colored regions show image areas that contributed most to the model's classification."}
+            </p>
+          </section>
+        ) : (
+          <section className="explainability-card explanation-unavailable" role="status">
+            <h2>Scan explanation unavailable</h2>
+            <p>Upload and analyze the MRI again to view its Grad-CAM visualization.</p>
+          </section>
+        )}
+
+        <p className="prediction-disclaimer">
+          This AI-assisted classification and heatmap are for informational
+          purposes only. They are not a diagnosis or a substitute for review by
+          a qualified healthcare professional.
+        </p>
+
+        {isModerate && (
+          <section className="prediction-action is-alert">
+            <h2>Please consult a doctor</h2>
+            <p>
+              This result should be reviewed by a qualified neurologist or
+              healthcare professional.
+            </p>
+            <button
+              type="button"
+              className="primary-button"
+              onClick={() => navigate("/find-doctor")}
+            >
+              Consult a Doctor
+            </button>
+            <p className="prediction-footnote">
+              Access to the MemoCare patient dashboard is currently unavailable
+              for this result.
+            </p>
+          </section>
+        )}
+
+        {isAllowed && (
+          <section className="prediction-action">
+            <h2>You can continue to MemoCare</h2>
+            <p>
+              MemoCare can provide memory support, reminders, familiar memories,
+              and caregiver assistance.
+            </p>
+            <button
+              type="button"
+              className="primary-button"
+              onClick={() => navigate("/register/patient")}
+            >
+              Continue to Registration →
+            </button>
+          </section>
+        )}
+
+        {!isAllowed && !isModerate && (
+          <section className="prediction-action">
+            <p>Unable to determine a valid prediction. Please upload the MRI again.</p>
+            <button
+              type="button"
+              className="primary-button"
+              onClick={handleUploadAgain}
+            >
+              Upload MRI Again
+            </button>
+          </section>
+        )}
+
+        <button
+          type="button"
+          className="prediction-back-link"
+          onClick={() => navigate("/upload-mri")}
+        >
+          ← Back to MRI Upload
+        </button>
+      </main>
     </div>
   );
 }
