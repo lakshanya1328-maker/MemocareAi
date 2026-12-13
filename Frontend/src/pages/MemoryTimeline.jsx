@@ -8,7 +8,7 @@ import {
   useNavigate
 } from "react-router-dom";
 import BrandMark from "../BrandMark";
-
+import Icon from "../Icon";
 
 
 function getMemoryImageUrl(memory) {
@@ -182,12 +182,12 @@ function MemoryTimeline() {
           MAIN CONTENT
       ====================================== */}
 
-      <main className="registration-container">
+      <main className="registration-container memory-timeline-container">
 
 
         {/* HEADER */}
 
-        <div className="registration-header">
+        <div className="registration-header memory-timeline-header">
 
           <p className="tag">
             YOUR MEMORIES
@@ -195,7 +195,8 @@ function MemoryTimeline() {
 
 
           <h1>
-            Memory Timeline 🧠
+            <span className="memory-title-icon"><Icon name="memory" size={25} /></span>
+            <span>Memory Timeline</span>
           </h1>
 
 
@@ -229,17 +230,9 @@ function MemoryTimeline() {
 
         {loading ? (
 
-          <div
-            className="form-section"
-            style={{
-              textAlign: "center",
-              padding: "40px"
-            }}
-          >
-
-            <h2>
-              Loading memories...
-            </h2>
+          <div className="form-section memory-loading" role="status">
+            <span className="memory-loader" aria-hidden="true" />
+            <p>Loading memories...</p>
 
           </div>
 
@@ -247,22 +240,15 @@ function MemoryTimeline() {
         ) : memories.length === 0 ? (
 
           <section
-            className="form-section"
+            className="form-section memory-empty-state"
             style={{
               textAlign: "center",
               padding: "40px"
             }}
           >
-
-            <div
-              style={{
-                fontSize: "50px",
-                marginBottom: "15px"
-              }}
-            >
-              📸
+            <div className="memory-empty-icon">
+              <Icon name="memory" size={29} />
             </div>
-
 
             <h2>
               No Memories Yet
@@ -293,6 +279,7 @@ function MemoryTimeline() {
         ) : (
 
           <div
+            className="memory-timeline-list"
             style={{
               display: "flex",
               flexDirection: "column",
@@ -305,7 +292,7 @@ function MemoryTimeline() {
 
               <section
                 key={memory._id}
-                className="form-section"
+                className="form-section memory-entry"
                 style={{
                   marginBottom: "0",
                   padding: "22px"
@@ -322,6 +309,7 @@ function MemoryTimeline() {
                     alignItems: "flex-start",
                     flexWrap: "wrap"
                   }}
+                  className="memory-entry-layout"
                 >
 
 
@@ -333,6 +321,7 @@ function MemoryTimeline() {
                       style={{
                         flexShrink: 0
                       }}
+                      className="memory-entry-image-wrap"
                     >
 
                       <img
@@ -345,6 +334,7 @@ function MemoryTimeline() {
                         onError={(event) => {
                           event.currentTarget.style.display = "none";
                         }}
+                        className="memory-entry-image"
                         style={{
                           width: "220px",
                           height: "160px",
@@ -368,6 +358,7 @@ function MemoryTimeline() {
                       flex: "1",
                       minWidth: "250px"
                     }}
+                    className="memory-entry-details"
                   >
 
                     <h2
@@ -376,7 +367,7 @@ function MemoryTimeline() {
                         marginBottom: "12px"
                       }}
                     >
-                      📌 {memory.title}
+                      <Icon name="memory" size={20} /> {memory.title}
                     </h2>
 
 
@@ -404,6 +395,7 @@ function MemoryTimeline() {
                           "repeat(auto-fit, minmax(180px, 1fr))",
                         gap: "12px"
                       }}
+                      className="memory-meta-grid"
                     >
 
 
@@ -413,10 +405,11 @@ function MemoryTimeline() {
                           borderRadius: "10px",
                           background: "#f7f9fc"
                         }}
+                        className="memory-meta-item"
                       >
 
                         <strong>
-                          📅 Date
+                          <Icon name="routine" size={16} /> Date
                         </strong>
 
                         <p
@@ -439,10 +432,11 @@ function MemoryTimeline() {
                           borderRadius: "10px",
                           background: "#f7f9fc"
                         }}
+                        className="memory-meta-item"
                       >
 
                         <strong>
-                          🕒 Time
+                          <Icon name="clock" size={16} /> Time
                         </strong>
 
                         <p
@@ -465,10 +459,11 @@ function MemoryTimeline() {
                           borderRadius: "10px",
                           background: "#f7f9fc"
                         }}
+                        className="memory-meta-item"
                       >
 
                         <strong>
-                          📍 Location
+                          <Icon name="location" size={16} /> Location
                         </strong>
 
                         <p

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { API_BASE_URL } from "../config";
+import Icon from "../Icon";
 
 function MemoryGame() {
   const navigate = useNavigate();
@@ -232,12 +233,9 @@ function MemoryGame() {
               marginBottom: "30px"
             }}
           >
-            <div
-              style={{
-                fontSize: "55px"
-              }}
-            >
-              🧠🎮
+            <div className="memory-game-mark" aria-hidden="true">
+              <Icon name="memory" size={30} />
+              <Icon name="game" size={25} />
             </div>
 
             <h1
@@ -432,6 +430,8 @@ function MemoryGame() {
               return (
                 <button
                   key={card.id}
+                  className={`memory-game-card${isVisible ? " is-visible" : ""}${card.matched ? " is-matched" : ""}`}
+                  aria-label={isVisible ? `Memory card ${card.value}` : "Reveal memory card"}
                   onClick={() =>
                     handleCardClick(card)
                   }
@@ -440,48 +440,12 @@ function MemoryGame() {
                     isChecking
                   }
                   style={{
-                    aspectRatio: "1",
-                    border: "none",
-                    borderRadius: "16px",
-                    cursor:
-                      card.matched ||
-                      isChecking
-                        ? "default"
-                        : "pointer",
-
-                    background: card.matched
-                      ? "#dff3ee"
-                      : isVisible
-                      ? "#ffffff"
-                      : "#24756f",
-
-                    color: isVisible
-                      ? "#263640"
-                      : "#ffffff",
-
-                    fontSize: "38px",
-
-                    boxShadow:
-                      isVisible
-                        ? "0 4px 12px rgba(0,0,0,0.08)"
-                        : "0 5px 15px rgba(36,117,111,0.2)",
-
-                    transform: isVisible
-                      ? "scale(1)"
-                      : "scale(0.98)",
-
-                    transition:
-                      "all 0.25s ease",
-
-                    opacity:
-                      card.matched
-                        ? 0.8
-                        : 1
+                    aspectRatio: "1"
                   }}
                 >
                   {isVisible
                     ? card.value
-                    : "?"}
+                    : <Icon name="memory" size={30} />}
                 </button>
               );
             })}
@@ -497,6 +461,7 @@ function MemoryGame() {
             }}
           >
             <button
+              className="memory-restart-button"
               onClick={restartGame}
               style={{
                 border: "none",
@@ -512,7 +477,8 @@ function MemoryGame() {
                   "0 5px 14px rgba(36,117,111,0.2)"
               }}
             >
-              🔄 Restart Game
+              <Icon name="restart" size={18} />
+              <span>Restart Game</span>
             </button>
           </div>
         </div>

@@ -1136,6 +1136,7 @@ function Dashboard() {
         {/* HEADER */}
 
         <div
+          className="dashboard-welcome"
           style={{
             display: "flex",
             justifyContent:
@@ -1162,8 +1163,7 @@ function Dashboard() {
             >
               Hello,{" "}
               {patient.preferred_name ||
-                patient.full_name}{" "}
-              👋
+                patient.full_name}
             </h1>
 
             <p
@@ -1177,7 +1177,10 @@ function Dashboard() {
             </p>
           </div>
 
-          <div
+          <button
+            type="button"
+            className="dashboard-avatar"
+            aria-label="Open profile"
             onClick={() =>
               navigate("/profile")
             }
@@ -1189,14 +1192,12 @@ function Dashboard() {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              fontSize: "30px",
               cursor: "pointer",
-              border:
-                "2px solid #d4ebe6"
+              border: "2px solid #d4ebe6"
             }}
           >
-            👤
-          </div>
+            <Icon name="user" size={25} />
+          </button>
         </div>
 
         <section
@@ -1219,8 +1220,9 @@ function Dashboard() {
             }}
           >
             <div>
-              <h2 style={{ margin: "0 0 8px", color: "#263640" }}>
-                📍 GPS Safe Zone
+              <h2 className="dashboard-section-title" style={{ margin: "0 0 8px", color: "#263640" }}>
+                <Icon name="location" size={21} />
+                GPS Safe Zone
               </h2>
               <p style={{ margin: "0 0 12px", color: "#65727d", lineHeight: "1.5" }}>
                 {safeZoneConfigured
@@ -1324,12 +1326,14 @@ function Dashboard() {
             }}
           >
             <h2
+              className="dashboard-section-title"
               style={{
                 margin: 0,
                 color: "#263640"
               }}
             >
-              🔔 Active Reminders
+              <Icon name="clock" size={21} />
+              Active Reminders
             </h2>
 
             <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
