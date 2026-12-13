@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { API_BASE_URL } from "../config";
 
 function MemoryCapture() {
   const navigate = useNavigate();
@@ -54,7 +55,7 @@ function MemoryCapture() {
       formData.append("file", file);
 
       const response = await fetch(
-        "http://127.0.0.1:8000/memories/upload",
+        `${API_BASE_URL}/memories/upload`,
         {
           method: "POST",
           body: formData

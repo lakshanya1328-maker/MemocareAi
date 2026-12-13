@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { API_BASE_URL } from "../config";
 
 function MemoryGame() {
   const navigate = useNavigate();
@@ -157,7 +158,7 @@ function MemoryGame() {
     if (!gameCompleted) return;
     const patientId = localStorage.getItem("memoCarePatientId");
     if (!patientId) return;
-    fetch(`http://127.0.0.1:8000/patients/${patientId}/activity`, {
+    fetch(`${API_BASE_URL}/patients/${patientId}/activity`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import BrandMark from "../BrandMark";
+import { API_BASE_URL } from "../config";
 
 function VoiceAssistant() {
   const navigate = useNavigate();
@@ -58,7 +59,7 @@ function VoiceAssistant() {
       setAnswer("");
 
       const response = await fetch(
-        "http://127.0.0.1:8000/voice-assistant",
+        `${API_BASE_URL}/voice-assistant`,
         {
           method: "POST",
           headers: {

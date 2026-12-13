@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { API_BASE_URL } from "../config";
+import Icon from "../Icon";
 
 function PatientRegister() {
   const navigate = useNavigate();
@@ -22,7 +24,7 @@ function PatientRegister() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/auth/patient/register",
+        `${API_BASE_URL}/auth/patient/register`,
         {
           method: "POST",
           headers: {
@@ -139,7 +141,8 @@ function PatientRegister() {
               marginBottom: "8px"
             }}
           >
-            👤 Patient Registration
+            <span className="auth-title-icon"><Icon name="user" size={21} /></span>
+            <span>Patient Registration</span>
           </h1>
 
           <p
@@ -221,7 +224,7 @@ function PatientRegister() {
                 color: "#24756f"
               }}
             >
-              ❤️ Connect a Caregiver
+              <span className="inline-icon-heading"><Icon name="family" size={19} /> Connect a Caregiver</span>
             </h3>
 
             <p

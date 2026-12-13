@@ -1,5 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { API_BASE_URL } from "../config";
+import Icon from "../Icon";
 
 function PatientLogin() {
   const navigate = useNavigate();
@@ -24,7 +26,7 @@ function PatientLogin() {
       setLoading(true);
 
       const response = await fetch(
-        "http://127.0.0.1:8000/auth/patient/login",
+        `${API_BASE_URL}/auth/patient/login`,
         {
           method: "POST",
           headers: {
@@ -125,7 +127,8 @@ function PatientLogin() {
               fontSize: "32px"
             }}
           >
-            👤 Patient Login
+            <span className="auth-title-icon"><Icon name="user" size={21} /></span>
+            <span>Patient Login</span>
           </h1>
 
           <p

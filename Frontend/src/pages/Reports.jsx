@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { API_BASE_URL } from "../config";
 
 function Reports() {
   const navigate = useNavigate();
@@ -12,7 +13,7 @@ function Reports() {
     const patientId = localStorage.getItem("memoCarePatientId");
     if (patientId) {
       window.open(
-        `http://127.0.0.1:8000/reports/${patientId}/pdf`,
+        `${API_BASE_URL}/reports/${patientId}/pdf`,
         "_blank",
         "noopener,noreferrer"
       );
@@ -30,7 +31,7 @@ function Reports() {
     const loadReport = async () => {
       try {
         const response = await fetch(
-          `http://127.0.0.1:8000/reports/${patientId}`
+          `${API_BASE_URL}/reports/${patientId}`
         );
 
         const data = await response.json();

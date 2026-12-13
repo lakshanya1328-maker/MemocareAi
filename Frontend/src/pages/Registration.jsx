@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import BrandMark from "../BrandMark";
+import Icon from "../Icon";
 
 function Registration() {
   const navigate = useNavigate();
@@ -92,7 +93,8 @@ function Registration() {
             marginBottom: "15px"
           }}
         >
-          👤 Register as Patient
+          <Icon name="user" size={21} />
+          <span>Register as Patient</span>
         </button>
 
         {/* CAREGIVER REGISTER */}
@@ -106,7 +108,8 @@ function Registration() {
             border: "1px solid #cfe8e2"
           }}
         >
-          ❤️ Register as Caregiver
+          <Icon name="caregiver" size={21} />
+          <span>Register as Caregiver</span>
         </button>
 
         {/* LOGIN DIVIDER */}
@@ -141,7 +144,8 @@ function Registration() {
               marginBottom: "12px"
             }}
           >
-            👤 Login as Patient
+            <Icon name="user" size={19} />
+            <span>Login as Patient</span>
           </button>
 
           {/* CAREGIVER LOGIN */}
@@ -155,7 +159,8 @@ function Registration() {
               border: "1px solid #cfe8e2"
             }}
           >
-            ❤️ Login as Caregiver
+            <Icon name="caregiver" size={19} />
+            <span>Login as Caregiver</span>
           </button>
         </div>
 

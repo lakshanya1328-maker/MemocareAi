@@ -1,7 +1,8 @@
+import { API_BASE_URL } from "../config";
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 
-const API_BASE_URL = "http://127.0.0.1:8000";
+
 
 function getMemoryImageUrl(memory) {
   if (memory.image_url) return memory.image_url;
@@ -81,7 +82,7 @@ function CaregiverPatient() {
 
       // Load patient details from backend
       const response = await fetch(
-        `http://127.0.0.1:8000/caregivers/${caregiverId}/patients/${patientId}`
+        `${API_BASE_URL}/caregivers/${caregiverId}/patients/${patientId}`
       );
 
       const data = await response.json();
@@ -159,8 +160,8 @@ function CaregiverPatient() {
     try {
       const id = editingMedicine?._id;
       await request(id
-        ? `http://127.0.0.1:8000/caregivers/${caregiverId()}/patients/${patientId}/medicines/${id}`
-        : `http://127.0.0.1:8000/caregivers/${caregiverId()}/patients/${patientId}/medicines`, {
+        ? `${API_BASE_URL}/caregivers/${caregiverId()}/patients/${patientId}/medicines/${id}`
+        : `${API_BASE_URL}/caregivers/${caregiverId()}/patients/${patientId}/medicines`, {
         method: id ? "PUT" : "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(medicineForm)
@@ -175,7 +176,7 @@ function CaregiverPatient() {
   const removeMedicine = async (id) => {
     if (!window.confirm("Delete this medicine?")) return;
     try {
-      await request(`http://127.0.0.1:8000/caregivers/${caregiverId()}/patients/${patientId}/medicines/${id}`, { method: "DELETE" });
+      await request(`${API_BASE_URL}/caregivers/${caregiverId()}/patients/${patientId}/medicines/${id}`, { method: "DELETE" });
       await loadPatient(false);
       setMessage("Medicine deleted.");
     } catch (error) { setMessage(error.message); }
@@ -185,14 +186,14 @@ function CaregiverPatient() {
     event.preventDefault();
     try {
       if (editingMemory) {
-        await request(`http://127.0.0.1:8000/caregivers/${caregiverId()}/patients/${patientId}/memories/${editingMemory._id}`, {
+        await request(`${API_BASE_URL}/caregivers/${caregiverId()}/patients/${patientId}/memories/${editingMemory._id}`, {
           method: "PUT", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ ...memoryForm, file: undefined })
         });
       } else {
         const formData = new FormData();
         Object.entries(memoryForm).forEach(([key, value]) => { if (value) formData.append(key, value); });
-        await request(`http://127.0.0.1:8000/caregivers/${caregiverId()}/patients/${patientId}/memories/upload`, { method: "POST", body: formData });
+        await request(`${API_BASE_URL}/caregivers/${caregiverId()}/patients/${patientId}/memories/upload`, { method: "POST", body: formData });
       }
       setMemoryForm({ title: "", description: "", event_date: "", event_time: "", location: "", file: null });
       setEditingMemory(null);
@@ -204,7 +205,7 @@ function CaregiverPatient() {
   const removeMemory = async (id) => {
     if (!window.confirm("Delete this memory?")) return;
     try {
-      await request(`http://127.0.0.1:8000/caregivers/${caregiverId()}/patients/${patientId}/memories/${id}`, { method: "DELETE" });
+      await request(`${API_BASE_URL}/caregivers/${caregiverId()}/patients/${patientId}/memories/${id}`, { method: "DELETE" });
       await loadPatient(false);
       setMessage("Memory deleted.");
     } catch (error) { setMessage(error.message); }
@@ -213,7 +214,7 @@ function CaregiverPatient() {
   const saveProfile = async (event) => {
     event.preventDefault();
     try {
-      await request(`http://127.0.0.1:8000/caregivers/${caregiverId()}/patients/${patientId}`, {
+      await request(`${API_BASE_URL}/caregivers/${caregiverId()}/patients/${patientId}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...profileForm, age: profileForm.age ? Number(profileForm.age) : null })

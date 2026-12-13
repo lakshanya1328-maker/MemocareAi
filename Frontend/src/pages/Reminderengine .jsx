@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { API_BASE_URL } from "../config";
 
 // ==================================================
 // MemoCare Reminder Engine
@@ -20,8 +21,6 @@ import { useEffect, useRef, useState } from "react";
 //
 // It renders nothing when there's no active reminder.
 // ==================================================
-
-const API_BASE = "http://127.0.0.1:8000";
 
 function speak(text) {
   if (!("speechSynthesis" in window)) return;
@@ -64,7 +63,7 @@ function ReminderEngine() {
     const checkMedicineReminders = async () => {
       try {
         const response = await fetch(
-          `${API_BASE}/medicines/${patientId}`
+          `${API_BASE_URL}/medicines/${patientId}`
         );
         const data = await response.json();
 
@@ -122,7 +121,7 @@ function ReminderEngine() {
         if (firedKeysRef.current.has(memoryFireKey)) return;
 
         const response = await fetch(
-          `${API_BASE}/memories/${patientId}`
+          `${API_BASE_URL}/memories/${patientId}`
         );
         const data = await response.json();
 
@@ -179,7 +178,7 @@ function ReminderEngine() {
 
     try {
       await fetch(
-        `${API_BASE}/medicines/${activeReminder.medicineId}/status`,
+        `${API_BASE_URL}/medicines/${activeReminder.medicineId}/status`,
         {
           method: "PUT",
           headers: { "Content-Type": "application/json" },

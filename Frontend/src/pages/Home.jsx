@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import BrandMark from "../BrandMark";
+import Icon from "../Icon";
 
 function Home() {
   const navigate = useNavigate();
@@ -52,7 +53,9 @@ function Home() {
             onClick={handleProfileClick}
             title="View Profile"
           >
-            <span className="profile-avatar">👤</span>
+            <span className="profile-avatar">
+              <Icon name="user" size={19} />
+            </span>
             <span className="profile-text">Profile</span>
           </button>
         </div>
@@ -116,6 +119,68 @@ function Home() {
         </div>
       </section>
 
+      <section className="home-features" aria-labelledby="home-features-title">
+        <div className="home-features-heading">
+          <span className="section-tag">ONE SUPPORTIVE SPACE</span>
+          <h2 id="home-features-title">Care that feels connected</h2>
+          <p>Thoughtful tools for the little moments that make every day easier.</p>
+        </div>
+
+        <div className="home-features-grid">
+          <button
+            type="button"
+            className="home-feature-card"
+            onClick={() => navigate("/upload-mri")}
+          >
+            <span className="home-feature-icon"><Icon name="scan" size={25} /></span>
+            <span className="home-feature-copy">
+              <strong>AI-assisted MRI insights</strong>
+              <span>Explore an image with supportive, easy-to-understand results.</span>
+            </span>
+            <span className="home-feature-arrow" aria-hidden="true">↗</span>
+          </button>
+
+          <button
+            type="button"
+            className="home-feature-card"
+            onClick={() => navigate("/login/patient")}
+          >
+            <span className="home-feature-icon"><Icon name="routine" size={25} /></span>
+            <span className="home-feature-copy">
+              <strong>Gentle daily routines</strong>
+              <span>Keep medicines and reminders in one calm, simple place.</span>
+            </span>
+            <span className="home-feature-arrow" aria-hidden="true">↗</span>
+          </button>
+
+          <button
+            type="button"
+            className="home-feature-card"
+            onClick={() => navigate("/login/patient")}
+          >
+            <span className="home-feature-icon"><Icon name="memory" size={25} /></span>
+            <span className="home-feature-copy">
+              <strong>Memories worth revisiting</strong>
+              <span>Keep familiar photos and meaningful moments close.</span>
+            </span>
+            <span className="home-feature-arrow" aria-hidden="true">↗</span>
+          </button>
+
+          <button
+            type="button"
+            className="home-feature-card"
+            onClick={() => navigate("/login/caregiver")}
+          >
+            <span className="home-feature-icon"><Icon name="family" size={25} /></span>
+            <span className="home-feature-copy">
+              <strong>Family, in the loop</strong>
+              <span>Support connection between patients and their caregivers.</span>
+            </span>
+            <span className="home-feature-arrow" aria-hidden="true">↗</span>
+          </button>
+        </div>
+      </section>
+
       {/* HOW IT WORKS */}
       <section className="how-section" id="how-it-works">
         <div className="section-heading">
@@ -132,7 +197,7 @@ function Home() {
 
           <div className="step-card">
             <div className="step-number">
-              1
+              <Icon name="scan" size={22} />
             </div>
 
             <h3>
@@ -146,7 +211,7 @@ function Home() {
 
           <div className="step-card">
             <div className="step-number">
-              2
+              <Icon name="user" size={22} />
             </div>
 
             <h3>
@@ -161,7 +226,7 @@ function Home() {
 
           <div className="step-card">
             <div className="step-number">
-              3
+              <Icon name="family" size={22} />
             </div>
 
             <h3>

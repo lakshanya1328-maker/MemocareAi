@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import BrandMark from "../BrandMark";
+import { API_BASE_URL } from "../config";
+import Icon from "../Icon";
 
 function Dashboard() {
   const navigate = useNavigate();
@@ -79,11 +81,17 @@ function Dashboard() {
     const patientId = localStorage.getItem("memoCarePatientId");
     localStorage.setItem("memoCareReminders", JSON.stringify(updatedReminders));
     if (!patientId) return;
-    fetch(`http://127.0.0.1:8000/patients/${patientId}/reminders/sync`, {
+    fetch(`${API_BASE_URL}/patients/${patientId}/reminders/sync`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(updatedReminders)
-    }).catch((error) => console.error("Unable to sync reminders:", error));
+    })
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`Reminder sync failed (${response.status}).`);
+        }
+      })
+      .catch((error) => console.error("Unable to sync reminders:", error));
   };
 
   // ==================================================
@@ -104,7 +112,7 @@ function Dashboard() {
         setErrorMessage("");
 
         const response = await fetch(
-          `http://127.0.0.1:8000/patients/${patientId}/dashboard`
+          `${API_BASE_URL}/patients/${patientId}/dashboard`
         );
 
         const data = await response.json();
@@ -199,13 +207,19 @@ function Dashboard() {
     }
 
     if (patientId && remindersToSync.length > 0) {
-      fetch(`http://127.0.0.1:8000/patients/${patientId}/reminders/sync`, {
+      fetch(`${API_BASE_URL}/patients/${patientId}/reminders/sync`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(remindersToSync)
-      }).catch((error) => {
-        console.error("Unable to sync personalized reminders:", error);
-      });
+      })
+        .then((response) => {
+          if (!response.ok) {
+            throw new Error(`Reminder sync failed (${response.status}).`);
+          }
+        })
+        .catch((error) => {
+          console.error("Unable to sync personalized reminders:", error);
+        });
     }
   }, []);
 
@@ -217,7 +231,7 @@ function Dashboard() {
     }
 
     try {
-      const response = await fetch(`http://127.0.0.1:8000/settings/${patientId}`, {
+      const response = await fetch(`${API_BASE_URL}/settings/${patientId}`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -275,8 +289,11 @@ function Dashboard() {
     const startLocationWatch = async () => {
       try {
         const settingsResponse = await fetch(
-          `http://127.0.0.1:8000/settings/${patientId}`
+          `${API_BASE_URL}/settings/${patientId}`
         );
+        if (!settingsResponse.ok) {
+          throw new Error(`Unable to load safe-zone settings (${settingsResponse.status}).`);
+        }
         const settingsData = await settingsResponse.json();
         const settings = settingsData.settings || {};
         if (cancelled || !settings.safe_zone_latitude || !settings.safe_zone_longitude) return;
@@ -285,7 +302,7 @@ function Dashboard() {
           async (position) => {
             try {
               const response = await fetch(
-                `http://127.0.0.1:8000/patients/${patientId}/location`,
+                `${API_BASE_URL}/patients/${patientId}/location`,
                 {
                   method: "POST",
                   headers: { "Content-Type": "application/json" },
@@ -296,6 +313,9 @@ function Dashboard() {
                   })
                 }
               );
+              if (!response.ok) {
+                throw new Error(`Unable to update safe-zone location (${response.status}).`);
+              }
               const data = await response.json();
               if (data.outside_safe_zone) {
                 setDashboardData((current) => ({
@@ -460,11 +480,14 @@ function Dashboard() {
 
     if (reminder?.medicineId) {
       try {
-        await fetch(`http://127.0.0.1:8000/medicines/${reminder.medicineId}/status`, {
+        const response = await fetch(`${API_BASE_URL}/medicines/${reminder.medicineId}/status`, {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ status: "taken" })
         });
+        if (!response.ok) {
+          throw new Error(`Unable to update medicine status (${response.status}).`);
+        }
       } catch (error) {
         console.error("Unable to update medicine status:", error);
       }
@@ -974,7 +997,8 @@ function Dashboard() {
               navigate("/dashboard")
             }
           >
-            🏠 Dashboard
+            <Icon name="dashboard" />
+            <span>Dashboard</span>
           </button>
 
           <button
@@ -983,7 +1007,8 @@ function Dashboard() {
               navigate("/upload-memory")
             }
           >
-            📸 Upload Memories
+            <Icon name="upload" />
+            <span>Upload Memories</span>
           </button>
 
           <button
@@ -992,7 +1017,8 @@ function Dashboard() {
               navigate("/memories")
             }
           >
-            🧠 Memories
+            <Icon name="memory" />
+            <span>Memories</span>
           </button>
 
           <button
@@ -1001,7 +1027,8 @@ function Dashboard() {
               navigate("/memory-game")
             }
           >
-            🎮 Memory Game
+            <Icon name="game" />
+            <span>Memory Game</span>
           </button>
 
           <button
@@ -1010,7 +1037,8 @@ function Dashboard() {
               navigate("/ai-assistant")
             }
           >
-            💬 AI Assistant
+            <Icon name="chat" />
+            <span>AI Assistant</span>
           </button>
 
           <button
@@ -1019,7 +1047,8 @@ function Dashboard() {
               navigate("/voice-assistant")
             }
           >
-            🎤 Voice Assistant
+            <Icon name="voice" />
+            <span>Voice Assistant</span>
           </button>
 
           <button
@@ -1028,7 +1057,8 @@ function Dashboard() {
               navigate("/medicines")
             }
           >
-            💊 Medicines
+            <Icon name="medicine" />
+            <span>Medicines</span>
           </button>
 
           <button
@@ -1037,7 +1067,8 @@ function Dashboard() {
               navigate("/reports")
             }
           >
-            📊 Reports
+            <Icon name="report" />
+            <span>Reports</span>
           </button>
 
           <button
@@ -1046,7 +1077,8 @@ function Dashboard() {
               navigate("/profile")
             }
           >
-            👤 Profile
+            <Icon name="user" />
+            <span>Profile</span>
           </button>
 
           <button
@@ -1055,7 +1087,8 @@ function Dashboard() {
               navigate("/settings")
             }
           >
-            ⚙ Settings
+            <Icon name="settings" />
+            <span>Settings</span>
           </button>
 
           <button
@@ -1067,7 +1100,8 @@ function Dashboard() {
             }}
             onClick={() => navigate("/settings")}
           >
-            📍 GPS Safe Zone
+            <Icon name="location" />
+            <span>GPS Safe Zone</span>
           </button>
         </div>
 
@@ -1084,7 +1118,8 @@ function Dashboard() {
             fontWeight: "bold"
           }}
         >
-          🚪 Logout
+          <Icon name="logout" />
+          <span>Logout</span>
         </button>
       </aside>
 

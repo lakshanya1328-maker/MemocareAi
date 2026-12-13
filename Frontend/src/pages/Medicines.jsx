@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import BrandMark from "../BrandMark";
+import { API_BASE_URL } from "../config";
 
 function Medicines() {
   const navigate = useNavigate();
@@ -257,7 +258,7 @@ function Medicines() {
 
         const response =
           await fetch(
-            `http://127.0.0.1:8000/medicines/${patientId}`
+            `${API_BASE_URL}/medicines/${patientId}`
           );
 
         const data =
@@ -370,7 +371,7 @@ function Medicines() {
 
         const response =
           await fetch(
-            "http://127.0.0.1:8000/medicines",
+            `${API_BASE_URL}/medicines`,
             {
               method:
                 "POST",
@@ -471,7 +472,7 @@ function Medicines() {
 
         const response =
           await fetch(
-            `http://127.0.0.1:8000/medicines/${medicineId}/status`,
+            `${API_BASE_URL}/medicines/${medicineId}/status`,
             {
               method:
                 "PUT",
@@ -565,7 +566,7 @@ function Medicines() {
 
         const response =
           await fetch(
-            `http://127.0.0.1:8000/medicines/${medicineId}`,
+            `${API_BASE_URL}/medicines/${medicineId}`,
             {
               method:
                 "DELETE"

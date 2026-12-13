@@ -1,8 +1,9 @@
+import { API_BASE_URL } from "../config";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import BrandMark from "../BrandMark";
+import Icon from "../Icon";
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
 
 function MRIUpload() {
@@ -172,7 +173,7 @@ function MRIUpload() {
               />
 
               <div className="upload-icon">
-                📤
+                <Icon name="upload" size={30} />
               </div>
 
               <h3>

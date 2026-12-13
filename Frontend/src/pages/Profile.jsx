@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { API_BASE_URL } from "../config";
 
 function Profile() {
   const navigate = useNavigate();
@@ -25,7 +26,7 @@ function Profile() {
 
     setPatientId(id);
 
-    fetch(`http://127.0.0.1:8000/patients/${id}`)
+    fetch(`${API_BASE_URL}/patients/${id}`)
       .then((response) => response.json())
       .then((data) => {
         if (data.status === "success") {
@@ -107,7 +108,7 @@ function Profile() {
       };
 
       const response = await fetch(
-        `http://127.0.0.1:8000/patients/${patientId}`,
+        `${API_BASE_URL}/patients/${patientId}`,
         {
           method: "PUT",
           headers: {

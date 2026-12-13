@@ -1,7 +1,7 @@
+import { API_BASE_URL } from "../config";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-
-const API_BASE_URL = "http://127.0.0.1:8000";
+import Icon from "../Icon";
 
 function getMemoryImageUrl(memory) {
   if (memory.image_url) return memory.image_url;
@@ -110,7 +110,7 @@ function CaregiverDashboard() {
 
     try {
       const response = await fetch(
-        `http://127.0.0.1:8000/caregivers/${caregiverId}/dashboard`
+        `${API_BASE_URL}/caregivers/${caregiverId}/dashboard`
       );
 
       const data = await response.json();
@@ -162,7 +162,7 @@ function CaregiverDashboard() {
 
     try {
       const response = await fetch(
-        `http://127.0.0.1:8000/caregivers/${caregiverId}/alerts`
+        `${API_BASE_URL}/caregivers/${caregiverId}/alerts`
       );
 
       const data = await response.json();
@@ -355,7 +355,7 @@ function CaregiverDashboard() {
       try {
         const response =
           await fetch(
-            `http://127.0.0.1:8000/caregiver/${caregiverId}/request/${patientId}/accept`,
+            `${API_BASE_URL}/caregiver/${caregiverId}/request/${patientId}/accept`,
             {
               method: "POST"
             }
@@ -559,7 +559,7 @@ function CaregiverDashboard() {
               fontSize: "24px"
             }}
           >
-            ❤️ MemoCare Caregiver
+            <Icon name="caregiver" size={25} /> MemoCare Caregiver
           </h2>
 
           <p

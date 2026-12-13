@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { API_BASE_URL } from "../config";
 
 function ForgotPassword() {
   const navigate = useNavigate();
@@ -20,7 +21,7 @@ function ForgotPassword() {
 
     try {
       setLoading(true);
-      const response = await fetch("http://127.0.0.1:8000/auth/password/forgot", {
+      const response = await fetch(`${API_BASE_URL}/auth/password/forgot`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ phone: phone.trim(), role })

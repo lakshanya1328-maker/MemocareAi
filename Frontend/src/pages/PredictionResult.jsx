@@ -1,5 +1,6 @@
 import { useNavigate } from "react-router-dom";
 import BrandMark from "../BrandMark";
+import Icon from "../Icon";
 
 const PREDICTION_LABELS = {
   MildDemented: "Mild dementia",
@@ -71,7 +72,7 @@ function PredictionResult() {
 
         <section className={`prediction-summary${isModerate ? " is-alert" : ""}`}>
           <span className="prediction-icon" aria-hidden="true">
-            {isModerate ? "⚠️" : "🧠"}
+            <Icon name={isModerate ? "alert" : "memory"} size={30} />
           </span>
           <div className="prediction-summary-text">
             <p>AI prediction</p>

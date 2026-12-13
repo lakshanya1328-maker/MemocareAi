@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { API_BASE_URL } from "../config";
 
 function Settings() {
   const navigate = useNavigate();
@@ -44,7 +45,7 @@ function Settings() {
     setPatientId(id);
 
     fetch(
-      `http://127.0.0.1:8000/settings/${id}`
+      `${API_BASE_URL}/settings/${id}`
     )
       .then((response) => response.json())
       .then((data) => {
@@ -103,7 +104,7 @@ function Settings() {
       setMessage("");
 
       const response = await fetch(
-        `http://127.0.0.1:8000/settings/${patientId}`,
+        `${API_BASE_URL}/settings/${patientId}`,
         {
           method: "PUT",
           headers: {
@@ -147,7 +148,7 @@ function Settings() {
     try {
       setSaving(true);
       const response = await fetch(
-        `http://127.0.0.1:8000/settings/${patientId}`,
+        `${API_BASE_URL}/settings/${patientId}`,
         {
           method: "PUT",
           headers: { "Content-Type": "application/json" },

@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../config";
 import {
   useEffect,
   useState
@@ -8,7 +9,7 @@ import {
 } from "react-router-dom";
 import BrandMark from "../BrandMark";
 
-const API_BASE_URL = "http://127.0.0.1:8000";
+
 
 function getMemoryImageUrl(memory) {
   if (memory.image_url) return memory.image_url;
@@ -76,7 +77,7 @@ function MemoryTimeline() {
         setMessage("");
 
         const response = await fetch(
-          `http://127.0.0.1:8000/memories/${patientId}`
+          `${API_BASE_URL}/memories/${patientId}`
         );
 
         const data =

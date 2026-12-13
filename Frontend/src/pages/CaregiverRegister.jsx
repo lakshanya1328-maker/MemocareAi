@@ -1,5 +1,8 @@
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { API_BASE_URL } from "../config";
+import Icon from "../Icon";
 
 function CaregiverRegister() {
   const navigate = useNavigate();
@@ -21,7 +24,7 @@ function CaregiverRegister() {
 
     try {
       const response = await fetch(
-        "http://127.0.0.1:8000/auth/caregiver/register",
+        `${API_BASE_URL}/auth/caregiver/register`,
         {
           method: "POST",
           headers: {
@@ -125,7 +128,8 @@ function CaregiverRegister() {
               fontSize: "34px"
             }}
           >
-            ❤️ Caregiver Registration
+            <span className="auth-title-icon"><Icon name="caregiver" size={21} /></span>
+            <span>Caregiver Registration</span>
           </h1>
 
           <p
@@ -168,11 +172,7 @@ function CaregiverRegister() {
 
           {/* PHONE */}
 
-          <div
-            style={{
-              marginTop: "22px"
-            }}
-          >
+          <div style={{ marginTop: "22px" }}>
             <label
               style={{
                 fontSize: "17px",
@@ -196,11 +196,7 @@ function CaregiverRegister() {
 
           {/* PASSWORD */}
 
-          <div
-            style={{
-              marginTop: "22px"
-            }}
-          >
+          <div style={{ marginTop: "22px" }}>
             <label
               style={{
                 fontSize: "17px",
@@ -264,17 +260,11 @@ function CaregiverRegister() {
               padding: "16px",
               border: "none",
               borderRadius: "12px",
-              background:
-                loading
-                  ? "#8ab5b0"
-                  : "#24756f",
+              background: loading ? "#8ab5b0" : "#24756f",
               color: "white",
               fontSize: "17px",
               fontWeight: "bold",
-              cursor:
-                loading
-                  ? "not-allowed"
-                  : "pointer"
+              cursor: loading ? "not-allowed" : "pointer"
             }}
           >
             {loading
@@ -318,6 +308,7 @@ function CaregiverRegister() {
           }}
         >
           <button
+            type="button"
             onClick={() =>
               navigate("/register")
             }
