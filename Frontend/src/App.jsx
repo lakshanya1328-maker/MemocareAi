@@ -1,98 +1,34 @@
+import { lazy, Suspense } from "react";
 import {
   BrowserRouter,
   Routes,
   Route
 } from "react-router-dom";
 
-
-// ==========================================
-// IMPORT PAGES
-// ==========================================
-
-import Home from "./pages/Home";
-
-
-// ==========================================
-// MRI
-// ==========================================
-
-import MRIUpload from "./pages/MRIUpload";
-import PredictionResult from "./pages/PredictionResult";
-import DoctorFinder from "./pages/DoctorFinder";
-
-
-// ==========================================
-// REGISTRATION
-// ==========================================
-
-import Registration from "./pages/Registration";
-
-import PatientRegister from "./pages/PatientRegister";
-import CaregiverRegister from "./pages/CaregiverRegister";
-
-
-// ==========================================
-// LOGIN
-// ==========================================
-
-import PatientLogin from "./pages/PatientLogin";
-import CaregiverLogin from "./pages/CaregiverLogin";
-import ForgotPassword from "./pages/ForgotPassword";
-import ResetPassword from "./pages/ResetPassword";
-
-
-// ==========================================
-// DASHBOARDS
-// ==========================================
-
-import Dashboard from "./pages/Dashboard";
-import CaregiverDashboard from "./pages/CaregiverDashboard";
-
-
-// ==========================================
-// CAREGIVER EXTRA PAGES
-// ==========================================
-
-import CaregiverPatient from "./pages/CaregiverPatient";
-import CaregiverAlerts from "./pages/CaregiverAlerts";
-
-
-// ==========================================
-// MEMORY
-// ==========================================
-
-import UploadMemory from "./pages/UploadMemory";
-
-import MemoryTimeline from "./pages/MemoryTimeline";
-
-import MemoryGame from "./pages/MemoryGame";
-
-
-// ==========================================
-// AI
-// ==========================================
-
-import AIAssistant from "./pages/AIAssistant";
-
-import VoiceAssistant from "./pages/VoiceAssistant";
-
-
-// ==========================================
-// HEALTH
-// ==========================================
-
-import Medicines from "./pages/Medicines";
-
-import Reports from "./pages/Reports";
-
-
-// ==========================================
-// PROFILE
-// ==========================================
-
-import Settings from "./pages/Settings";
-
-import Profile from "./pages/Profile";
+const Home = lazy(() => import("./pages/Home"));
+const MRIUpload = lazy(() => import("./pages/MRIUpload"));
+const PredictionResult = lazy(() => import("./pages/PredictionResult"));
+const DoctorFinder = lazy(() => import("./pages/DoctorFinder"));
+const Registration = lazy(() => import("./pages/Registration"));
+const PatientRegister = lazy(() => import("./pages/PatientRegister"));
+const CaregiverRegister = lazy(() => import("./pages/CaregiverRegister"));
+const PatientLogin = lazy(() => import("./pages/PatientLogin"));
+const CaregiverLogin = lazy(() => import("./pages/CaregiverLogin"));
+const ForgotPassword = lazy(() => import("./pages/ForgotPassword"));
+const ResetPassword = lazy(() => import("./pages/ResetPassword"));
+const Dashboard = lazy(() => import("./pages/Dashboard"));
+const CaregiverDashboard = lazy(() => import("./pages/CaregiverDashboard"));
+const CaregiverPatient = lazy(() => import("./pages/CaregiverPatient"));
+const CaregiverAlerts = lazy(() => import("./pages/CaregiverAlerts"));
+const UploadMemory = lazy(() => import("./pages/UploadMemory"));
+const MemoryTimeline = lazy(() => import("./pages/MemoryTimeline"));
+const MemoryGame = lazy(() => import("./pages/MemoryGame"));
+const AIAssistant = lazy(() => import("./pages/AIAssistant"));
+const VoiceAssistant = lazy(() => import("./pages/VoiceAssistant"));
+const Medicines = lazy(() => import("./pages/Medicines"));
+const Reports = lazy(() => import("./pages/Reports"));
+const Settings = lazy(() => import("./pages/Settings"));
+const Profile = lazy(() => import("./pages/Profile"));
 
 
 // ==========================================
@@ -110,6 +46,21 @@ function App() {
 
     <BrowserRouter>
 
+      <Suspense
+        fallback={
+          <div
+            role="status"
+            style={{
+              minHeight: "100vh",
+              display: "grid",
+              placeItems: "center",
+              color: "#075d57"
+            }}
+          >
+            Loading MemoCare...
+          </div>
+        }
+      >
       <Routes>
 
 
@@ -309,6 +260,7 @@ function App() {
 
 
       </Routes>
+      </Suspense>
 
     </BrowserRouter>
 

@@ -10,6 +10,7 @@ import urllib.parse
 import urllib.request
 import urllib.error
 import math
+from threading import Lock
 
 from pathlib import Path
 from bson import ObjectId
@@ -17,7 +18,6 @@ from datetime import datetime, timedelta
 from typing import Optional
 import numpy as np
 from PIL import Image
-import tensorflow as tf
 
 from fastapi import (
     FastAPI,
@@ -37,6 +37,10 @@ from reportlab.lib.units import inch
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
 
 from database import db
+from services.openai_assistant import (
+    OpenAIServiceError,
+    generate_openai_answer,
+)
 
 
 # ==================================================
@@ -127,41 +131,50 @@ DEFAULT_SAFE_ZONE_RADIUS_METERS = 500
 
 
 # ==================================================
-# LOAD ALZHEIMER MODEL
+# LAZY-LOAD ALZHEIMER MODEL
 # ==================================================
 
 model = None
+tf = None
+_tensorflow_lock = Lock()
+_model_lock = Lock()
 
-try:
 
-    print("\n========================================")
-    print("Loading Alzheimer MRI Model...")
-    print("Model path:")
-    print(MODEL_PATH)
-    print("========================================\n")
+def get_tensorflow():
+    global tf
 
-    if not MODEL_PATH.exists():
+    if tf is None:
+        with _tensorflow_lock:
+            if tf is None:
+                import tensorflow as tensorflow
 
-        print("ERROR: Model file does not exist!")
+                tf = tensorflow
 
-    else:
+    return tf
 
-        model = tf.keras.models.load_model(
-            MODEL_PATH
-        )
 
-        print("\n========================================")
-        print("Alzheimer model loaded successfully!")
-        print("========================================\n")
+def get_mri_model():
+    global model
 
-except Exception as e:
+    if model is None:
+        with _model_lock:
+            if model is None:
+                if not MODEL_PATH.exists():
+                    raise HTTPException(
+                        status_code=503,
+                        detail="MRI model file is unavailable on the backend."
+                    )
 
-    print("\n========================================")
-    print("MODEL LOADING ERROR")
-    print(e)
-    print("========================================\n")
+                try:
+                    model = get_tensorflow().keras.models.load_model(MODEL_PATH)
+                except Exception as error:
+                    print(f"MRI model could not be loaded: {error}")
+                    raise HTTPException(
+                        status_code=503,
+                        detail="MRI model could not be loaded. Please try again later."
+                    ) from error
 
-    model = None
+    return model
 
 
 # ==================================================
@@ -641,6 +654,7 @@ def test_database():
 # ==================================================
 
 def generate_gradcam(input_tensor, predicted_index):
+    tf = get_tensorflow()
     base_model = model.layers[0]
     feature_extractor = tf.keras.Model(
         inputs=base_model.input,
@@ -730,16 +744,6 @@ def image_data_uri(image, image_format):
 async def predict_mri(
     file: UploadFile = File(...)
 ):
-
-    if model is None:
-
-        raise HTTPException(
-            status_code=500,
-            detail=(
-                "MRI model is not loaded. "
-                "Check ml_model/alzheimer_model.keras"
-            )
-        )
 
     allowed_types = [
         "image/jpeg",
@@ -838,6 +842,9 @@ async def predict_mri(
                 )
             )
 
+        prediction_model = get_mri_model()
+        tf = get_tensorflow()
+
         # SAME preprocessing used during training:
         # ImageDataGenerator(rescale=1.0 / 255)
 
@@ -848,7 +855,7 @@ async def predict_mri(
             axis=0
         )
 
-        prediction_result = model.predict(
+        prediction_result = prediction_model.predict(
             image_array,
             verbose=0
         )
@@ -3640,14 +3647,9 @@ class AIAssistantRequest(BaseModel):
 
     question: str
 
-    conversation_history: list[dict] = []
+    conversation_history: list[dict] = Field(default_factory=list)
 
 
-WEB_QUERY_HINTS = {
-    "according", "define", "definition", "explain", "how", "latest",
-    "meaning", "news", "online", "search", "today", "weather", "web",
-    "what", "when", "where", "which", "who", "why"
-}
 
 MEMORY_HINTS = {
     "memory", "memories", "remember", "recall", "photo", "picture",
@@ -3673,6 +3675,8 @@ APP_HELP_HINTS = {
 
 GREETING_RESPONSES = {
 
+    llm_consent: bool = False
+
     "hi":
         (
             "Hi! I'm here with you. "
@@ -3682,6 +3686,7 @@ GREETING_RESPONSES = {
 
     "hello":
         (
+    llm_consent: bool = False
             "Hello! How are you feeling today?"
         ),
 
@@ -4451,7 +4456,8 @@ def _assistant_localize_result(patient, question, result):
 def answer_patient_question(
     patient_id: str,
     question: str,
-    conversation_history=None
+    conversation_history=None,
+    llm_consent=False
 ):
 
     question = question.strip()
@@ -4524,11 +4530,11 @@ def answer_patient_question(
         })
     )
     asks_for_web = (
-        "web" in current_question_words
-        or "online" in current_question_words
-        or "search" in current_question_words
-        or "internet" in current_question_words
-        or (bool(current_question_words & WEB_QUERY_HINTS) and not asks_about_memories)
+        bool(
+            current_question_words
+            & {"web", "online", "search", "internet", "news", "weather", "today", "latest"}
+        )
+        and not asks_about_memories
     )
 
     if asks_about_app:
@@ -4585,15 +4591,6 @@ def answer_patient_question(
 
     if not memories:
 
-        if not asks_about_memories:
-            web_result = _assistant_web_answer(question)
-            return {
-                "answer": web_result["answer"],
-                "matched_memories": [],
-                "matched_reminders": [],
-                "sources": web_result["sources"]
-            }
-
         return {
 
             "answer":
@@ -4602,6 +4599,11 @@ def answer_patient_question(
                     "You can upload a memory photo from the "
                     "Memory Capture page."
                 ),
+        if not llm_consent:
+            raise HTTPException(
+                status_code=428,
+                detail="Please agree to external AI and web processing before asking general questions."
+            )
 
             "matched_memories": [],
             "matched_reminders": [],
@@ -4609,6 +4611,30 @@ def answer_patient_question(
         }
 
     question_keywords = current_question_words
+
+    if not asks_about_memories:
+        if not llm_consent:
+            raise HTTPException(
+                status_code=428,
+                detail="Please agree to send general questions and recent chat messages to OpenAI."
+            )
+        try:
+            answer = generate_openai_answer(
+                question,
+                conversation_history
+            )
+        except OpenAIServiceError as error:
+            raise HTTPException(
+                status_code=error.status_code,
+                detail=error.public_message
+            ) from error
+
+        return {
+            "answer": answer,
+            "matched_memories": [],
+            "matched_reminders": [],
+            "sources": []
+        }
 
     scored_memories = []
 
@@ -4827,9 +4853,8 @@ def answer_patient_question(
             "sources": []
         }
 
-    web_result = _assistant_web_answer(question)
     return {
-        "answer": web_result["answer"],
+        "answer": "I couldn't find a saved memory matching that question yet. You can upload a memory from the Memory Capture page.",
         "matched_memories": [],
         "matched_reminders": [],
         "sources": web_result["sources"]
@@ -4858,7 +4883,8 @@ def voice_assistant(
 
     result = answer_patient_question(
         request.patient_id,
-        request.transcript
+        request.transcript,
+        llm_consent=request.llm_consent
     )
     result = _assistant_localize_result(
         patient,
@@ -4911,7 +4937,8 @@ def ai_assistant(
     result = answer_patient_question(
         request.patient_id,
         request.question,
-        request.conversation_history
+        request.conversation_history,
+        llm_consent=request.llm_consent
     )
     result = _assistant_localize_result(
         patient,

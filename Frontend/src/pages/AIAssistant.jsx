@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import BrandMark from "../BrandMark";
 
 
-const ASSISTANT_TIMEOUT_MS = 8000;
+const ASSISTANT_TIMEOUT_MS = 25000;
 
 function getMemoryImageUrl(memory) {
   if (memory.image_url) return memory.image_url;
@@ -17,7 +17,9 @@ function getMemoryImageUrl(memory) {
 function AIAssistant() {
   const navigate = useNavigate();
 
-  const [patientId, setPatientId] = useState("");
+  const [patientId] = useState(
+    () => localStorage.getItem("memoCarePatientId") || ""
+  );
   const [question, setQuestion] = useState("");
   const [messages, setMessages] = useState([
     {
@@ -31,6 +33,7 @@ function AIAssistant() {
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState("");
   const [selectedImage, setSelectedImage] = useState(null);
+  const [llmConsent, setLlmConsent] = useState(false);
 
   useEffect(() => {
     if (!selectedImage) return undefined;
@@ -49,15 +52,10 @@ function AIAssistant() {
   }, [selectedImage]);
 
   useEffect(() => {
-    const id = localStorage.getItem("memoCarePatientId");
-
-    if (!id) {
+    if (!patientId) {
       navigate("/");
-      return;
     }
-
-    setPatientId(id);
-  }, [navigate]);
+  }, [navigate, patientId]);
 
   const askAssistant = async (e) => {
     e.preventDefault();
@@ -106,7 +104,8 @@ function AIAssistant() {
             body: JSON.stringify({
               patient_id: patientId,
               question: submittedQuestion,
-              conversation_history: history
+              conversation_history: history,
+              llm_consent: llmConsent
             })
           }
         );
@@ -244,6 +243,38 @@ function AIAssistant() {
             >
               Ask about your memories, reminders, medicines, or a question from the web.
             </p>
+            <p
+              style={{
+                color: "#65727d",
+                fontSize: "13px",
+                lineHeight: 1.5,
+                margin: "8px auto 12px",
+                maxWidth: "650px"
+              }}
+            >
+              General AI replies are sent to OpenAI with your question and recent chat messages.
+              Saved MemoCare records are not sent. This assistant does not diagnose or replace
+              urgent medical care.
+            </p>
+            <label
+              style={{
+                display: "inline-flex",
+                alignItems: "flex-start",
+                gap: "8px",
+                color: "#526772",
+                fontSize: "13px",
+                lineHeight: 1.5,
+                textAlign: "left"
+              }}
+            >
+              <input
+                type="checkbox"
+                checked={llmConsent}
+                onChange={(event) => setLlmConsent(event.target.checked)}
+              />
+              I agree to send general questions and recent chat messages to OpenAI. Explicit web
+              searches may be sent to a web-search provider.
+            </label>
             <button
               type="button"
               onClick={clearChat}

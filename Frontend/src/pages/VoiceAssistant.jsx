@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import BrandMark from "../BrandMark";
 import { API_BASE_URL } from "../config";
@@ -6,13 +6,18 @@ import { API_BASE_URL } from "../config";
 function VoiceAssistant() {
   const navigate = useNavigate();
 
-  const [patientId, setPatientId] = useState("");
+  const [patientId] = useState(
+    () => localStorage.getItem("memoCarePatientId") || ""
+  );
   const [question, setQuestion] = useState("");
   const [transcript, setTranscript] = useState("");
   const [answer, setAnswer] = useState("");
   const [loading, setLoading] = useState(false);
   const [listening, setListening] = useState(false);
-  const [message, setMessage] = useState("");
+  const [message, setMessage] = useState(
+    () => patientId ? "" : "Patient profile not found. Please login again."
+  );
+  const [llmConsent, setLlmConsent] = useState(false);
 
   const getVoiceFriendlyText = (text) => (
     text
@@ -30,17 +35,6 @@ function VoiceAssistant() {
     return voices.find((voice) => voice.lang?.toLowerCase().startsWith(languageCode.toLowerCase()))
       || voices.find((voice) => voice.lang?.toLowerCase().startsWith(language === "Tamil" ? "en-in" : "en"));
   };
-
-  useEffect(() => {
-    const id = localStorage.getItem("memoCarePatientId");
-
-    if (!id) {
-      setMessage("Patient profile not found. Please login again.");
-      return;
-    }
-
-    setPatientId(id);
-  }, []);
 
   const askVoiceAssistant = async (text) => {
     if (!text || !text.trim()) {
@@ -67,7 +61,8 @@ function VoiceAssistant() {
           },
           body: JSON.stringify({
             patient_id: patientId,
-            transcript: text.trim()
+            transcript: text.trim(),
+            llm_consent: llmConsent
           })
         }
       );
@@ -227,6 +222,37 @@ function VoiceAssistant() {
             >
               Ask MemoCare anything about your memories using your voice.
             </p>
+            <p
+              style={{
+                color: "#65727d",
+                fontSize: "13px",
+                lineHeight: 1.5,
+                margin: "8px auto 0",
+                maxWidth: "650px"
+              }}
+            >
+              Voice transcription is handled by your browser. The transcript is sent to OpenAI
+              for a general answer; saved MemoCare records are not sent. This is not medical advice.
+            </p>
+            <label
+              style={{
+                display: "inline-flex",
+                alignItems: "flex-start",
+                gap: "8px",
+                color: "#526772",
+                fontSize: "13px",
+                lineHeight: 1.5,
+                textAlign: "left"
+              }}
+            >
+              <input
+                type="checkbox"
+                checked={llmConsent}
+                onChange={(event) => setLlmConsent(event.target.checked)}
+              />
+              I agree to send the transcript to OpenAI for general questions. Explicit web
+              searches may be sent to a web-search provider.
+            </label>
           </div>
 
           <div
