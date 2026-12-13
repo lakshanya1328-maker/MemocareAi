@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { API_BASE_URL } from "../config";
+import Icon from "../Icon";
 
 function Profile() {
   const navigate = useNavigate();
@@ -144,6 +145,7 @@ function Profile() {
   if (loading) {
     return (
       <div
+        className="profile-loading"
         style={{
           minHeight: "100vh",
           display: "flex",
@@ -162,6 +164,7 @@ function Profile() {
   if (!patient) {
     return (
       <div
+        className="profile-page"
         style={{
           minHeight: "100vh",
           display: "flex",
@@ -218,6 +221,7 @@ function Profile() {
 
   return (
     <div
+      className="profile-page"
       style={{
         minHeight: "100vh",
         background:
@@ -229,12 +233,14 @@ function Profile() {
       }}
     >
       <div
+        className="profile-content"
         style={{
           maxWidth: "950px",
           margin: "0 auto"
         }}
       >
         <button
+          className="profile-back-button"
           onClick={() => navigate("/dashboard")}
           style={{
             border: "none",
@@ -252,6 +258,7 @@ function Profile() {
         </button>
 
         <div
+          className="profile-panel"
           style={{
             background: "#ffffff",
             borderRadius: "20px",
@@ -266,12 +273,8 @@ function Profile() {
               marginBottom: "35px"
             }}
           >
-            <div
-              style={{
-                fontSize: "55px"
-              }}
-            >
-              👤
+            <div className="profile-hero-icon" aria-hidden="true">
+              <Icon name="user" size={30} />
             </div>
 
             <h1
@@ -294,14 +297,15 @@ function Profile() {
 
           <form onSubmit={handleSubmit}>
 
-            <div style={sectionStyle}>
+            <div className="profile-section" style={sectionStyle}>
               <h2
+                className="profile-section-heading"
                 style={{
                   marginTop: "0",
                   color: "#24756f"
                 }}
               >
-                👤 Personal Information
+                <Icon name="user" size={20} /> Personal Information
               </h2>
 
               <div
@@ -457,14 +461,15 @@ function Profile() {
               </div>
             </div>
 
-            <div style={sectionStyle}>
+            <div className="profile-section" style={sectionStyle}>
               <h2
+                className="profile-section-heading"
                 style={{
                   marginTop: "0",
                   color: "#24756f"
                 }}
               >
-                👨‍👩‍👧 Caregiver Information
+                <Icon name="family" size={20} /> Caregiver Information
               </h2>
 
               <div
@@ -527,14 +532,15 @@ function Profile() {
               </div>
             </div>
 
-            <div style={sectionStyle}>
+            <div className="profile-section" style={sectionStyle}>
               <h2
+                className="profile-section-heading"
                 style={{
                   marginTop: "0",
                   color: "#24756f"
                 }}
               >
-                ❤️ Important Memories
+                <Icon name="memory" size={20} /> Important Memories
               </h2>
 
               <div
@@ -607,14 +613,15 @@ function Profile() {
               </div>
             </div>
 
-            <div style={sectionStyle}>
+            <div className="profile-section" style={sectionStyle}>
               <h2
+                className="profile-section-heading"
                 style={{
                   marginTop: "0",
                   color: "#24756f"
                 }}
               >
-                ⏰ Daily Routine
+                <Icon name="routine" size={20} /> Daily Routine
               </h2>
 
               <textarea
@@ -657,6 +664,7 @@ function Profile() {
             )}
 
             <button
+              className="premium-button profile-save-button"
               type="submit"
               disabled={saving}
               style={{

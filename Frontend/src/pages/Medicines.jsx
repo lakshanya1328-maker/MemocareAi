@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import BrandMark from "../BrandMark";
 import { API_BASE_URL } from "../config";
+import Icon from "../Icon";
 
 function Medicines() {
   const navigate = useNavigate();
@@ -617,6 +618,7 @@ function Medicines() {
   if (loading) {
     return (
       <div
+        className="medicine-loading"
         style={{
           minHeight:
             "100vh",
@@ -655,6 +657,7 @@ function Medicines() {
 
   return (
     <div
+      className="medicines-page"
       style={{
         minHeight:
           "100vh",
@@ -676,6 +679,7 @@ function Medicines() {
       {/* NAVBAR */}
 
       <div
+        className="medicines-nav"
         style={{
           maxWidth:
             "1100px",
@@ -701,6 +705,7 @@ function Medicines() {
       >
 
         <div
+          className="medicines-brand"
           onClick={() =>
             navigate(
               "/dashboard"
@@ -726,6 +731,7 @@ function Medicines() {
 
 
         <button
+          className="medicines-back-button"
           onClick={() =>
             navigate(
               "/dashboard"
@@ -769,6 +775,7 @@ function Medicines() {
       {/* MAIN CONTAINER */}
 
       <div
+        className="medicines-content"
         style={{
           maxWidth:
             "1100px",
@@ -781,6 +788,7 @@ function Medicines() {
         {/* HEADER */}
 
         <div
+          className="medicines-hero"
           style={{
             background:
               "#ffffff",
@@ -803,6 +811,7 @@ function Medicines() {
         >
 
           <div
+            className="medicines-eyebrow"
             style={{
               display:
                 "inline-block",
@@ -848,7 +857,8 @@ function Medicines() {
                 "32px"
             }}
           >
-            Medicines 💊
+            <Icon name="medicine" size={30} />
+            Medicines
           </h1>
 
 
@@ -873,6 +883,7 @@ function Medicines() {
         {/* ADD MEDICINE FORM */}
 
         <div
+          className="medicines-panel medicine-form-panel"
           style={{
             background:
               "#ffffff",
@@ -892,6 +903,7 @@ function Medicines() {
         >
 
           <h2
+            className="medicines-panel-title"
             style={{
               marginTop:
                 0,
@@ -903,17 +915,20 @@ function Medicines() {
                 "#263640"
             }}
           >
-            ➕ Add Medicine
+            <Icon name="medicine" size={22} />
+            Add medicine
           </h2>
 
 
           <form
+            className="medicine-form"
             onSubmit={
               handleAddMedicine
             }
           >
 
             <div
+              className="medicine-form-message"
               style={{
                 display:
                   "grid",
@@ -1216,6 +1231,7 @@ function Medicines() {
             >
 
               <button
+                className="premium-button medicine-submit-button"
                 type="submit"
                 disabled={
                   adding
@@ -1253,7 +1269,7 @@ function Medicines() {
                 {
                   adding
                     ? "Adding..."
-                    : "➕ Add Medicine"
+                    : "Add medicine"
                 }
               </button>
 
@@ -1267,6 +1283,7 @@ function Medicines() {
         {/* MEDICINES LIST */}
 
         <div
+          className="medicines-panel medicine-list-panel"
           style={{
             background:
               "#ffffff",
@@ -1283,6 +1300,7 @@ function Medicines() {
         >
 
           <h2
+            className="medicines-panel-title"
             style={{
               marginTop:
                 0,
@@ -1291,13 +1309,15 @@ function Medicines() {
                 "#263640"
             }}
           >
-            💊 My Medicines
+            <Icon name="medicine" size={22} />
+            My medicines
           </h2>
 
 
           {medicines.length === 0 ? (
 
             <div
+              className="medicine-empty-state"
               style={{
                 textAlign:
                   "center",
@@ -1311,6 +1331,7 @@ function Medicines() {
             >
 
               <div
+                className="medicine-empty-icon"
                 style={{
                   fontSize:
                     "45px",
@@ -1319,7 +1340,7 @@ function Medicines() {
                     "10px"
                 }}
               >
-                💊
+                <Icon name="medicine" size={30} />
               </div>
 
               <p>
@@ -1331,6 +1352,7 @@ function Medicines() {
           ) : (
 
             <div
+              className="medicine-grid"
               style={{
                 display:
                   "grid",
@@ -1350,6 +1372,7 @@ function Medicines() {
                     key={
                       medicine._id
                     }
+                    className={`medicine-card${medicine.status === "taken" ? " is-taken" : ""}${medicine.overdue ? " is-overdue" : ""}`}
                     style={{
                       border:
                         medicine.overdue
@@ -1394,6 +1417,7 @@ function Medicines() {
                     >
 
                       <h3
+                        className="medicine-card-title"
                         style={{
                           margin:
                             0,
@@ -1405,13 +1429,14 @@ function Medicines() {
                             "20px"
                         }}
                       >
-                        💊 {
+                        <Icon name="medicine" size={19} /> {
                           medicine.medicine_name
                         }
                       </h3>
 
 
                       <span
+                        className={`medicine-status${medicine.status === "taken" ? " is-taken" : ""}`}
                         style={{
                           padding:
                             "6px 10px",
@@ -1442,10 +1467,9 @@ function Medicines() {
                         }}
                       >
                         {
-                          medicine.status ===
-                          "taken"
-                            ? "✓ Taken"
-                            : "⏳ Pending"
+                          medicine.status === "taken"
+                            ? <><Icon name="check" size={15} /> Taken</>
+                            : <><Icon name="clock" size={15} /> Pending</>
                         }
                       </span>
 
@@ -1457,6 +1481,7 @@ function Medicines() {
                     {medicine.overdue && (
 
                       <div
+                        className="medicine-overdue"
                         style={{
                           marginBottom:
                             "12px",
@@ -1491,6 +1516,7 @@ function Medicines() {
                     {/* DETAILS */}
 
                     <div
+                      className="medicine-details"
                       style={{
                         display:
                           "flex",
@@ -1566,6 +1592,7 @@ function Medicines() {
                     >
 
                       <button
+                        className={`medicine-mark-button${medicine.status === "taken" ? " is-taken" : ""}`}
                         onClick={() =>
                           updateMedicineStatus(
                             medicine._id,
@@ -1614,6 +1641,7 @@ function Medicines() {
 
 
                       <button
+                        className="medicine-delete-button"
                         onClick={() =>
                           deleteMedicine(
                             medicine._id
@@ -1642,7 +1670,7 @@ function Medicines() {
                             "bold"
                         }}
                       >
-                        🗑 Delete
+                        Delete
                       </button>
 
                     </div>

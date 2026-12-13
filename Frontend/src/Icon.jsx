@@ -118,6 +118,12 @@ const iconShapes = {
       <path d="M19 12a7 7 0 1 1-2-5l3 5" />
     </>
   ),
+  check: (
+    <>
+      <circle cx="12" cy="12" r="9" />
+      <path d="m8 12 2.5 2.5L16 9" />
+    </>
+  ),
 };
 
 function Icon({ name, size = 20, className = "" }) {

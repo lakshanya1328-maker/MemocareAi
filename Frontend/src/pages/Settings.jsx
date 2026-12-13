@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { API_BASE_URL } from "../config";
+import Icon from "../Icon";
 
 function Settings() {
   const navigate = useNavigate();
@@ -206,6 +207,7 @@ function Settings() {
   if (loading) {
     return (
       <div
+        className="settings-loading"
         style={{
           minHeight: "100vh",
           display: "flex",
@@ -223,6 +225,7 @@ function Settings() {
 
   return (
     <div
+      className={`settings-page${darkMode ? " is-dark" : ""}`}
       style={{
         minHeight: "100vh",
         background:
@@ -234,12 +237,14 @@ function Settings() {
       }}
     >
       <div
+        className="settings-content"
         style={{
           maxWidth: "800px",
           margin: "0 auto"
         }}
       >
         <button
+          className="settings-back-button"
           onClick={() =>
             navigate("/dashboard")
           }
@@ -259,6 +264,7 @@ function Settings() {
         </button>
 
         <div
+          className="settings-panel"
           style={{
             background: darkMode
               ? "#263640"
@@ -278,13 +284,8 @@ function Settings() {
               marginBottom: "35px"
             }}
           >
-            <div
-              style={{
-                fontSize: "55px",
-                marginBottom: "10px"
-              }}
-            >
-              ⚙️
+            <div className="settings-hero-icon" aria-hidden="true">
+              <Icon name="settings" size={30} />
             </div>
 
             <h1
@@ -313,6 +314,7 @@ function Settings() {
           <form onSubmit={saveSettings}>
 
             <div
+              className="settings-field"
               style={{
                 marginBottom: "25px"
               }}
@@ -327,7 +329,7 @@ function Settings() {
                     : "#263640"
                 }}
               >
-                🌐 Preferred Language
+                <Icon name="user" size={17} /> Preferred language
               </label>
 
               <select
@@ -362,6 +364,7 @@ function Settings() {
             </div>
 
             <div
+              className="settings-field"
               style={{
                 marginBottom: "25px"
               }}
@@ -376,7 +379,7 @@ function Settings() {
                     : "#263640"
                 }}
               >
-                🎤 Voice Speed
+                <Icon name="voice" size={17} /> Voice speed
               </label>
 
               <select
@@ -411,6 +414,7 @@ function Settings() {
             </div>
 
             <div
+              className="settings-toggle"
               style={{
                 display: "flex",
                 justifyContent:
@@ -439,7 +443,7 @@ function Settings() {
                       : "#263640"
                   }}
                 >
-                  🌙 Dark Mode
+                  <Icon name="settings" size={18} /> Dark mode
                 </h3>
 
                 <p
@@ -472,6 +476,7 @@ function Settings() {
             </div>
 
             <div
+              className="settings-toggle"
               style={{
                 display: "flex",
                 justifyContent:
@@ -500,7 +505,7 @@ function Settings() {
                       : "#263640"
                   }}
                 >
-                  🔔 Notifications
+                  <Icon name="alert" size={18} /> Notifications
                 </h3>
 
                 <p
@@ -533,6 +538,7 @@ function Settings() {
             </div>
 
             <div
+              className="settings-safe-zone"
               style={{
                 marginBottom: "25px",
                 padding: "20px",
@@ -540,8 +546,8 @@ function Settings() {
                 background: darkMode ? "#344650" : "#f4f8f7"
               }}
             >
-              <h3 style={{ margin: "0 0 8px 0", color: darkMode ? "#ffffff" : "#263640" }}>
-                🏠 Home Location Safe Zone
+              <h3 className="settings-section-title" style={{ margin: "0 0 8px 0", color: darkMode ? "#ffffff" : "#263640" }}>
+                <Icon name="location" size={19} /> Home location safe zone
               </h3>
               <p style={{ color: darkMode ? "#d6e0e5" : "#65727d", lineHeight: "1.5" }}>
                 Your home location is the center of the safe zone. MemoCare alerts you and your caregiver when you move outside this boundary.
@@ -562,6 +568,7 @@ function Settings() {
                 />
               )}
               <button
+                className="premium-button settings-location-button"
                 type="button"
                 onClick={useCurrentLocation}
                 style={{
@@ -644,6 +651,7 @@ function Settings() {
             )}
 
             <button
+              className="premium-button settings-save-button"
               type="submit"
               disabled={saving}
               style={{

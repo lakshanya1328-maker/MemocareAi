@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { API_BASE_URL } from "../config";
+import Icon from "../Icon";
 
 function Reports() {
   const navigate = useNavigate();
@@ -57,26 +58,29 @@ function Reports() {
 
   if (loading) {
     return (
-      <div style={styles.loading}>
+      <div className="reports-loading" style={styles.loading}>
         Loading your health report...
       </div>
     );
   }
 
   return (
-    <div style={styles.page}>
+    <div className="reports-page" style={styles.page}>
 
-      <div style={styles.container}>
+      <div className="reports-content" style={styles.container}>
 
         <button
+          className="reports-back-button"
           onClick={() => navigate("/dashboard")}
           style={styles.backButton}
         >
           ← Back to Dashboard
         </button>
 
-        <div style={styles.header}>
-          <div style={styles.icon}>📊</div>
+        <div className="reports-hero" style={styles.header}>
+          <div className="reports-hero-icon" style={styles.icon}>
+            <Icon name="report" size={30} />
+          </div>
 
           <h1 style={styles.title}>
             MemoCare Report
@@ -85,7 +89,8 @@ function Reports() {
           <p style={styles.subtitle}>
             Your weekly activity report for doctor discussion
           </p>
-          <button onClick={downloadPdfReport} style={styles.downloadButton}>
+          <button className="premium-button reports-download-button" onClick={downloadPdfReport} style={styles.downloadButton}>
+            <Icon name="upload" size={18} />
             Download Doctor PDF
           </button>
         </div>
@@ -98,10 +103,10 @@ function Reports() {
 
         {report && (
           <>
-            <div style={styles.grid}>
+            <div className="reports-stat-grid" style={styles.grid}>
 
-              <div style={styles.card}>
-                <div style={styles.cardIcon}>📸</div>
+              <div className="reports-stat-card" style={styles.card}>
+                <div className="reports-stat-icon" style={styles.cardIcon}><Icon name="memory" size={22} /></div>
                 <p style={styles.cardLabel}>
                   Total Memories
                 </p>
@@ -110,32 +115,32 @@ function Reports() {
                 </h2>
               </div>
 
-              <div style={styles.card}>
-                <div style={styles.cardIcon}>📅</div>
+              <div className="reports-stat-card" style={styles.card}>
+                <div className="reports-stat-icon" style={styles.cardIcon}><Icon name="routine" size={22} /></div>
                 <p style={styles.cardLabel}>Active Days This Week</p>
                 <h2 style={styles.cardValue}>{report.active_days ?? 0}</h2>
               </div>
 
-              <div style={styles.card}>
-                <div style={styles.cardIcon}>🎮</div>
+              <div className="reports-stat-card" style={styles.card}>
+                <div className="reports-stat-icon" style={styles.cardIcon}><Icon name="game" size={22} /></div>
                 <p style={styles.cardLabel}>Memory Games This Week</p>
                 <h2 style={styles.cardValue}>{report.game_sessions ?? 0}</h2>
               </div>
 
-              <div style={styles.card}>
-                <div style={styles.cardIcon}>✅</div>
+              <div className="reports-stat-card" style={styles.card}>
+                <div className="reports-stat-icon" style={styles.cardIcon}><Icon name="check" size={22} /></div>
                 <p style={styles.cardLabel}>Games Completed</p>
                 <h2 style={styles.cardValue}>{report.games_completed ?? 0}</h2>
               </div>
 
-              <div style={styles.card}>
-                <div style={styles.cardIcon}>📝</div>
+              <div className="reports-stat-card" style={styles.card}>
+                <div className="reports-stat-icon" style={styles.cardIcon}><Icon name="memory" size={22} /></div>
                 <p style={styles.cardLabel}>Memories This Week</p>
                 <h2 style={styles.cardValue}>{report.memories_this_week ?? 0}</h2>
               </div>
 
-              <div style={styles.card}>
-                <div style={styles.cardIcon}>💊</div>
+              <div className="reports-stat-card" style={styles.card}>
+                <div className="reports-stat-icon" style={styles.cardIcon}><Icon name="medicine" size={22} /></div>
                 <p style={styles.cardLabel}>
                   Total Medicines
                 </p>
@@ -144,8 +149,8 @@ function Reports() {
                 </h2>
               </div>
 
-              <div style={styles.card}>
-                <div style={styles.cardIcon}>✅</div>
+              <div className="reports-stat-card" style={styles.card}>
+                <div className="reports-stat-icon" style={styles.cardIcon}><Icon name="check" size={22} /></div>
                 <p style={styles.cardLabel}>
                   Medicines Taken
                 </p>
@@ -154,8 +159,8 @@ function Reports() {
                 </h2>
               </div>
 
-              <div style={styles.card}>
-                <div style={styles.cardIcon}>⏳</div>
+              <div className="reports-stat-card" style={styles.card}>
+                <div className="reports-stat-icon" style={styles.cardIcon}><Icon name="clock" size={22} /></div>
                 <p style={styles.cardLabel}>
                   Pending Medicines
                 </p>
@@ -166,11 +171,11 @@ function Reports() {
 
             </div>
 
-            <div style={styles.memoryScoreCard}>
+            <div className="reports-memory-score" style={styles.memoryScoreCard}>
 
               <div>
                 <h2 style={styles.scoreTitle}>
-                  🧠 Memory Activity Score
+                  <Icon name="memory" size={21} /> Memory Activity Score
                 </h2>
 
                 <p style={styles.scoreText}>
@@ -178,16 +183,16 @@ function Reports() {
                 </p>
               </div>
 
-              <div style={styles.scoreCircle}>
+              <div className="reports-score-circle" style={styles.scoreCircle}>
                 {report.memory_score}
               </div>
 
             </div>
 
-            <div style={styles.summaryCard}>
+            <div className="reports-summary-card" style={styles.summaryCard}>
 
               <h2 style={styles.summaryTitle}>
-                📋 Summary
+                <Icon name="report" size={20} /> Summary
               </h2>
 
               <p style={styles.summaryText}>
@@ -206,7 +211,7 @@ function Reports() {
                 This week, the app recorded <strong>{report.active_days ?? 0}</strong> active day(s), <strong>{report.memories_this_week ?? 0}</strong> new memories, and <strong>{report.game_sessions ?? 0}</strong> memory-game session(s).
               </p>
 
-              <p style={styles.disclaimer}>
+              <p className="reports-disclaimer" style={styles.disclaimer}>
                 This report summarizes app activity only. It is not a diagnosis and should be reviewed with a qualified doctor.
               </p>
 

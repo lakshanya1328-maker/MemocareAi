@@ -668,6 +668,7 @@ function Dashboard() {
   if (loading) {
     return (
       <div
+        className="dashboard-page"
         style={{
           minHeight: "100vh",
           display: "flex",
@@ -693,6 +694,7 @@ function Dashboard() {
   if (!patient) {
     return (
       <div
+        className="dashboard-page"
         style={{
           minHeight: "100vh",
           display: "flex",
@@ -800,6 +802,7 @@ function Dashboard() {
 
   return (
     <div
+      className="dashboard-page"
       style={{
         minHeight: "100vh",
         display: "flex",
@@ -950,6 +953,7 @@ function Dashboard() {
       {/* SIDEBAR */}
 
       <aside
+        className="dashboard-sidebar"
         style={{
           width: "250px",
           minHeight: "100vh",
@@ -1126,6 +1130,7 @@ function Dashboard() {
       {/* MAIN CONTENT */}
 
       <main
+        className="dashboard-main"
         style={{
           flex: 1,
           padding: "35px",
@@ -1201,6 +1206,7 @@ function Dashboard() {
         </div>
 
         <section
+          className={`dashboard-surface dashboard-safe-zone${safeZoneConfigured ? " is-configured" : ""}`}
           style={{
             ...dashboardCardStyle,
             marginBottom: "25px",
@@ -1307,6 +1313,7 @@ function Dashboard() {
         {/* ACTIVE REMINDERS */}
 
         <section
+          className="dashboard-surface dashboard-reminders"
           style={{
             ...dashboardCardStyle,
             marginBottom: "25px",
@@ -1498,7 +1505,7 @@ function Dashboard() {
 
         {/* TODAY SUMMARY */}
 
-        <section>
+        <section className="dashboard-today">
           <h2
             style={{
               color: "#263640",
@@ -1509,6 +1516,7 @@ function Dashboard() {
           </h2>
 
           <div
+            className="dashboard-summary-card"
             style={{
               display: "grid",
               gridTemplateColumns:
@@ -1531,7 +1539,7 @@ function Dashboard() {
                   fontSize: "28px"
                 }}
               >
-                💊
+                <Icon name="medicine" size={27} />
               </div>
 
               <p
@@ -1555,6 +1563,7 @@ function Dashboard() {
         {/* PATIENT PROFILE AND MEMORY DETAILS */}
 
         <section
+          className="dashboard-detail-grid"
           style={{
             display: "grid",
             gridTemplateColumns:
@@ -1565,14 +1574,14 @@ function Dashboard() {
         >
           {/* PATIENT PROFILE */}
 
-          <div style={dashboardCardStyle}>
+          <div className="dashboard-surface" style={dashboardCardStyle}>
             <h2
               style={{
                 marginBottom: "20px",
                 color: "#263640"
               }}
             >
-              👤 Patient Profile
+              <Icon name="user" size={20} /> Patient Profile
             </h2>
 
             <p>
@@ -1620,9 +1629,9 @@ function Dashboard() {
 
           {/* IMPORTANT PEOPLE */}
 
-          <div style={dashboardCardStyle}>
-            <h2>
-              ❤️ Important People
+          <div className="dashboard-surface" style={dashboardCardStyle}>
+            <h2 className="dashboard-section-title">
+              <Icon name="family" size={20} /> Important People
             </h2>
 
             {patient.important_family_members
@@ -1664,9 +1673,9 @@ function Dashboard() {
 
           {/* IMPORTANT PLACES */}
 
-          <div style={dashboardCardStyle}>
-            <h2>
-              📍 Important Places
+          <div className="dashboard-surface" style={dashboardCardStyle}>
+            <h2 className="dashboard-section-title">
+              <Icon name="location" size={20} /> Important Places
             </h2>
 
             {patient.important_places?.length >
@@ -1708,9 +1717,9 @@ function Dashboard() {
 
           {/* FAVOURITE ACTIVITIES */}
 
-          <div style={dashboardCardStyle}>
-            <h2>
-              🎵 Favourite Activities
+          <div className="dashboard-surface" style={dashboardCardStyle}>
+            <h2 className="dashboard-section-title">
+              <Icon name="memory" size={20} /> Favourite Activities
             </h2>
 
             {patient.favourite_activities
@@ -1754,13 +1763,14 @@ function Dashboard() {
         {/* DAILY ROUTINE */}
 
         <section
+          className="dashboard-surface"
           style={{
             ...dashboardCardStyle,
             marginBottom: "25px"
           }}
         >
-          <h2>
-            ⏰ Daily Routine
+          <h2 className="dashboard-section-title">
+            <Icon name="routine" size={20} /> Daily Routine
           </h2>
 
           <p
@@ -1777,13 +1787,14 @@ function Dashboard() {
         {/* CAREGIVER */}
 
         <section
+          className="dashboard-surface"
           style={{
             ...dashboardCardStyle,
             marginBottom: "25px"
           }}
         >
-          <h2>
-            👨‍👩‍👧 Caregiver Information
+          <h2 className="dashboard-section-title">
+            <Icon name="family" size={20} /> Caregiver Information
           </h2>
 
           <div
@@ -1844,6 +1855,7 @@ function Dashboard() {
         {/* QUICK ACTIONS */}
 
         <section
+          className="dashboard-quick-actions"
           style={{
             display: "flex",
             flexWrap: "wrap",
@@ -1852,6 +1864,7 @@ function Dashboard() {
           }}
         >
           <button
+            className="premium-button dashboard-action-primary"
             onClick={() =>
               navigate("/upload-memory")
             }
@@ -1866,10 +1879,11 @@ function Dashboard() {
               fontWeight: "bold"
             }}
           >
-            📸 Upload Photos
+            <Icon name="upload" /> Upload memories
           </button>
 
           <button
+            className="dashboard-action-soft"
             onClick={() =>
               navigate("/memory-game")
             }
@@ -1884,10 +1898,11 @@ function Dashboard() {
               fontWeight: "bold"
             }}
           >
-            🎮 Play Memory Game
+            <Icon name="game" /> Memory game
           </button>
 
           <button
+            className="dashboard-action-soft"
             onClick={() =>
               navigate("/ai-assistant")
             }
@@ -1904,10 +1919,11 @@ function Dashboard() {
                 "0 4px 12px rgba(0,0,0,0.08)"
             }}
           >
-            💬 Talk to Assistant
+            <Icon name="chat" /> AI assistant
           </button>
 
           <button
+            className="dashboard-action-soft"
             onClick={() =>
               navigate("/voice-assistant")
             }
@@ -1924,7 +1940,7 @@ function Dashboard() {
                 "0 4px 12px rgba(0,0,0,0.08)"
             }}
           >
-            🎤 Voice Assistant
+            <Icon name="voice" /> Voice assistant
           </button>
         </section>
       </main>

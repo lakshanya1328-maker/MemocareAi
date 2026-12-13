@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { API_BASE_URL } from "../config";
+import Icon from "../Icon";
 
 function MemoryCapture() {
   const navigate = useNavigate();
@@ -94,6 +95,7 @@ function MemoryCapture() {
 
   return (
     <div
+      className="upload-memory-page"
       style={{
         minHeight: "100vh",
         background:
@@ -105,6 +107,7 @@ function MemoryCapture() {
     >
 
       <div
+        className="upload-memory-content"
         style={{
           maxWidth: "900px",
           margin: "0 auto"
@@ -114,6 +117,7 @@ function MemoryCapture() {
         {/* Back Button */}
 
         <button
+          className="upload-memory-back-button"
           onClick={() => navigate("/dashboard")}
           style={{
             border: "none",
@@ -134,6 +138,7 @@ function MemoryCapture() {
         {/* Main Card */}
 
         <div
+          className="upload-memory-panel"
           style={{
             background: "#ffffff",
             borderRadius: "20px",
@@ -145,23 +150,14 @@ function MemoryCapture() {
 
           {/* Header */}
 
-          <div
-            style={{
-              textAlign: "center",
-              marginBottom: "35px"
-            }}
-          >
+          <div className="upload-memory-header">
 
-            <div
-              style={{
-                fontSize: "50px",
-                marginBottom: "10px"
-              }}
-            >
-              📸
+            <div className="upload-memory-icon" aria-hidden="true">
+              <Icon name="upload" size={30} />
             </div>
 
             <h1
+              className="upload-memory-title"
               style={{
                 margin: "0",
                 color: "#263640",
@@ -189,6 +185,7 @@ function MemoryCapture() {
           {/* Form */}
 
           <form
+            className="upload-memory-form"
             onSubmit={handleSubmit}
             style={{
               maxWidth: "650px",
@@ -199,6 +196,7 @@ function MemoryCapture() {
             {/* Photo */}
 
             <div
+              className="upload-memory-field upload-memory-file-field"
               style={{
                 marginBottom: "25px"
               }}
@@ -213,10 +211,11 @@ function MemoryCapture() {
                   marginBottom: "10px"
                 }}
               >
-                📷 Memory Photo
+                <Icon name="upload" size={17} /> Memory photo
               </label>
 
               <input
+                className="upload-memory-file"
                 id="memory-file"
                 type="file"
                 accept="image/png,image/jpeg,image/jpg"
@@ -239,6 +238,7 @@ function MemoryCapture() {
             {/* Memory Title */}
 
             <div
+              className="upload-memory-field"
               style={{
                 marginBottom: "25px"
               }}
@@ -253,7 +253,7 @@ function MemoryCapture() {
                   marginBottom: "10px"
                 }}
               >
-                🧠 Memory Title
+                <Icon name="memory" size={17} /> Memory title
               </label>
 
               <input
@@ -279,6 +279,7 @@ function MemoryCapture() {
             {/* Description */}
 
             <div
+              className="upload-memory-field"
               style={{
                 marginBottom: "25px"
               }}
@@ -293,7 +294,7 @@ function MemoryCapture() {
                   marginBottom: "10px"
                 }}
               >
-                📝 Description
+                <Icon name="report" size={17} /> Description
               </label>
 
               <textarea
@@ -322,6 +323,7 @@ function MemoryCapture() {
             {/* Date and Time */}
 
             <div
+              className="upload-memory-date-grid"
               style={{
                 display: "grid",
                 gridTemplateColumns:
@@ -342,7 +344,7 @@ function MemoryCapture() {
                     marginBottom: "10px"
                   }}
                 >
-                  📅 Date
+                  <Icon name="routine" size={17} /> Date
                 </label>
 
                 <input
@@ -376,7 +378,7 @@ function MemoryCapture() {
                     marginBottom: "10px"
                   }}
                 >
-                  🕒 Time
+                  <Icon name="clock" size={17} /> Time
                 </label>
 
                 <input
@@ -404,6 +406,7 @@ function MemoryCapture() {
             {/* Location */}
 
             <div
+              className="upload-memory-field"
               style={{
                 marginBottom: "30px"
               }}
@@ -418,7 +421,7 @@ function MemoryCapture() {
                   marginBottom: "10px"
                 }}
               >
-                📍 Location
+                <Icon name="location" size={17} /> Location
               </label>
 
               <input
@@ -445,6 +448,7 @@ function MemoryCapture() {
             {/* Save Button */}
 
             <button
+              className="premium-button upload-memory-submit"
               type="submit"
               disabled={loading}
               style={{
