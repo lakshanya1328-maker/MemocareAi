@@ -2907,3 +2907,488 @@ article[style*="box-shadow"] {
     gap: 9px !important;
   }
 }
+
+.caregiver-dashboard {
+  min-height: 100vh;
+  color: #203b43;
+  background:
+    radial-gradient(ellipse at 92% 2%, rgba(196, 232, 223, 0.46), transparent 31rem),
+    radial-gradient(ellipse at 5% 48%, rgba(231, 236, 250, 0.5), transparent 28rem),
+    linear-gradient(145deg, #f8fbf9, #f1f6f5 65%, #f7f8fc) !important;
+}
+
+.caregiver-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 15px clamp(20px, 5vw, 64px) !important;
+  border-bottom: 1px solid rgba(31, 74, 82, 0.08) !important;
+  background: rgba(255, 255, 255, 0.88) !important;
+  box-shadow: 0 8px 26px rgba(27, 61, 68, 0.05) !important;
+  backdrop-filter: blur(16px);
+}
+
+.caregiver-header h2 {
+  color: #176f68 !important;
+  font-size: 22px !important;
+  letter-spacing: -0.035em;
+}
+
+.caregiver-header button {
+  border: 1px solid rgba(8, 124, 114, 0.12) !important;
+  border-radius: 12px !important;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.caregiver-header button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(27, 61, 68, 0.1);
+}
+
+.caregiver-main {
+  width: min(100%, 1320px);
+  padding: clamp(24px, 5vw, 54px) !important;
+}
+
+.caregiver-welcome {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(24px, 4vw, 38px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 26px;
+  background:
+    radial-gradient(ellipse at 95% 0, rgba(210, 240, 231, 0.85), transparent 48%),
+    linear-gradient(145deg, rgba(255, 255, 255, 0.97), rgba(247, 251, 250, 0.92));
+  box-shadow: 0 18px 42px rgba(27, 61, 68, 0.07);
+  animation: caregiver-rise 550ms ease both;
+}
+
+.caregiver-welcome h1 {
+  color: #183541 !important;
+  font-size: clamp(28px, 4vw, 39px);
+  letter-spacing: -0.045em;
+}
+
+.caregiver-welcome p {
+  max-width: 650px;
+  color: #657b7f !important;
+  line-height: 1.65;
+}
+
+.caregiver-alert-banner {
+  border: 1px solid rgba(8, 124, 114, 0.13) !important;
+  border-radius: 19px !important;
+  background: linear-gradient(120deg, #eff9f5, #ffffff) !important;
+  box-shadow: 0 10px 24px rgba(27, 61, 68, 0.045);
+}
+
+.caregiver-alert-banner.has-alerts {
+  border-color: rgba(230, 126, 34, 0.3) !important;
+  background: linear-gradient(120deg, #fff4e6, #fffdf9) !important;
+}
+
+.caregiver-stats-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+}
+
+.caregiver-stat-card {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  border: 1px solid rgba(31, 74, 82, 0.075);
+  border-radius: 20px !important;
+  background:
+    radial-gradient(circle at 100% 0, rgba(218, 241, 235, 0.75), transparent 60%),
+    linear-gradient(145deg, #ffffff, #f8fbfa) !important;
+  box-shadow: 0 12px 28px rgba(27, 61, 68, 0.06) !important;
+  transform-style: preserve-3d;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+  animation: caregiver-rise 550ms ease both;
+}
+
+.caregiver-stat-card:nth-child(2) { animation-delay: 60ms; }
+.caregiver-stat-card:nth-child(3) { animation-delay: 120ms; }
+.caregiver-stat-card:nth-child(4) { animation-delay: 180ms; }
+
+.caregiver-stat-card:hover {
+  transform: perspective(1000px) rotateY(-1deg) translateY(-4px);
+  box-shadow: 0 19px 38px rgba(27, 61, 68, 0.11) !important;
+}
+
+.caregiver-stat-card > div:first-child {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border: 1px solid rgba(8, 124, 114, 0.1);
+  border-radius: 16px;
+  background: linear-gradient(145deg, #e1f8f1, #edf2ff);
+}
+
+.caregiver-stat-card p {
+  margin: 15px 0 5px;
+  color: #718186 !important;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.caregiver-stat-card h2 {
+  margin: 0;
+  color: #1d5e59 !important;
+  font-size: 31px;
+  letter-spacing: -0.04em;
+}
+
+.caregiver-stat-card.has-alerts {
+  background: linear-gradient(145deg, #fffaf3, #fffdf9) !important;
+}
+
+.caregiver-stat-card.has-alerts h2 {
+  color: #d97724 !important;
+}
+
+.caregiver-section-title {
+  margin: 4px 0 18px !important;
+  color: #183541 !important;
+  font-size: 24px;
+  letter-spacing: -0.035em;
+}
+
+.caregiver-live-alerts {
+  border-radius: 18px !important;
+  box-shadow: 0 12px 28px rgba(163, 99, 34, 0.07);
+}
+
+.caregiver-live-alerts > div > div {
+  border: 1px solid rgba(31, 74, 82, 0.07);
+  border-radius: 12px !important;
+  box-shadow: 0 5px 14px rgba(27, 61, 68, 0.04);
+}
+
+.caregiver-live-alerts button {
+  border-radius: 9px !important;
+}
+
+.caregiver-patient-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 310px), 1fr)) !important;
+  gap: 18px !important;
+}
+
+.caregiver-patient-card {
+  min-width: 0;
+  border: 1px solid rgba(31, 74, 82, 0.09) !important;
+  border-radius: 21px !important;
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(226, 242, 238, 0.58), transparent 55%),
+    #ffffff !important;
+  box-shadow: 0 13px 32px rgba(27, 61, 68, 0.065) !important;
+  transform-style: preserve-3d;
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+  animation: caregiver-rise 520ms ease both;
+}
+
+.caregiver-patient-card:hover {
+  transform: perspective(1100px) rotateX(0.5deg) translateY(-4px);
+  border-color: rgba(8, 124, 114, 0.19) !important;
+  box-shadow: 0 20px 42px rgba(27, 61, 68, 0.11) !important;
+}
+
+.caregiver-patient-card.is-pending {
+  background:
+    radial-gradient(ellipse at 100% 0, rgba(255, 239, 215, 0.55), transparent 55%),
+    #ffffff !important;
+}
+
+.caregiver-patient-card > div:first-child {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #e1f8f1, #edf2ff);
+}
+
+.caregiver-patient-card h3 {
+  color: #1e3e49 !important;
+  letter-spacing: -0.02em;
+}
+
+.caregiver-patient-card p {
+  color: #63767b !important;
+  line-height: 1.6;
+}
+
+.caregiver-patient-card button {
+  border-radius: 11px !important;
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.caregiver-patient-card button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(27, 61, 68, 0.12);
+}
+
+.caregiver-empty {
+  border: 1px dashed rgba(8, 124, 114, 0.24);
+  border-radius: 21px !important;
+  background: rgba(255, 255, 255, 0.82) !important;
+}
+
+.dashboard-modules {
+  margin: 4px 0 32px;
+}
+
+.dashboard-modules-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.dashboard-modules-heading p {
+  margin-bottom: 7px;
+  color: #168078;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+
+.dashboard-modules-heading h2 {
+  color: #183541;
+  font-size: clamp(22px, 3vw, 27px);
+  letter-spacing: -0.04em;
+}
+
+.dashboard-modules-heading > span {
+  padding-bottom: 3px;
+  color: #718186;
+  font-size: 13px;
+}
+
+.dashboard-module-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+  perspective: 1200px;
+}
+
+.dashboard-module-card {
+  display: flex;
+  min-width: 0;
+  min-height: 142px;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px 17px !important;
+  border: 1px solid rgba(31, 74, 82, 0.08) !important;
+  border-radius: 19px !important;
+  background:
+    radial-gradient(circle at 100% 0, rgba(218, 241, 235, 0.8), transparent 58%),
+    linear-gradient(145deg, #ffffff, #f8fbfa) !important;
+  color: #203d47 !important;
+  text-align: left;
+  box-shadow: 0 12px 28px rgba(27, 61, 68, 0.065) !important;
+  transform-style: preserve-3d;
+  animation: caregiver-rise 520ms ease both;
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease !important;
+}
+
+.dashboard-module-card:nth-child(2) { animation-delay: 60ms; }
+.dashboard-module-card:nth-child(3) { animation-delay: 120ms; }
+.dashboard-module-card:nth-child(4) { animation-delay: 180ms; }
+
+.dashboard-module-card:hover {
+  transform: perspective(950px) rotateX(2deg) rotateY(-2deg) translateY(-4px);
+  border-color: rgba(8, 124, 114, 0.2) !important;
+  box-shadow: 0 20px 38px rgba(27, 61, 68, 0.12) !important;
+}
+
+.dashboard-module-card:focus-visible {
+  outline: 3px solid rgba(8, 124, 114, 0.38);
+  outline-offset: 3px;
+}
+
+.dashboard-module-icon {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  place-items: center;
+  border: 1px solid rgba(8, 124, 114, 0.1);
+  border-radius: 15px;
+  background: linear-gradient(145deg, #e1f8f1, #edf2ff);
+  color: #11776f;
+  transform: translateZ(12px);
+}
+
+.dashboard-module-card:nth-child(2) .dashboard-module-icon {
+  background: linear-gradient(145deg, #fff0d6, #fff8eb);
+  color: #a66b00;
+}
+
+.dashboard-module-card:nth-child(3) .dashboard-module-icon {
+  background: linear-gradient(145deg, #e7eaff, #f1edff);
+  color: #5c5caf;
+}
+
+.dashboard-module-card:nth-child(4) .dashboard-module-icon {
+  background: linear-gradient(145deg, #e1f4ff, #edf6ff);
+  color: #36749b;
+}
+
+.dashboard-module-copy {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 3px;
+  transform: translateZ(8px);
+}
+
+.dashboard-module-copy strong {
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.dashboard-module-copy small {
+  color: #708187;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.dashboard-module-arrow {
+  color: #79918f;
+  font-size: 17px;
+  transform: translateZ(7px);
+}
+
+.dashboard-sidebar > div button {
+  border-radius: 12px !important;
+  transition: background-color 180ms ease, color 180ms ease, transform 180ms ease !important;
+}
+
+.dashboard-sidebar > div button:hover {
+  background: #f0f8f6 !important;
+  color: #176f68 !important;
+  transform: translateX(3px);
+}
+
+.dashboard-sidebar > div button:focus-visible {
+  outline: 2px solid rgba(8, 124, 114, 0.35);
+  outline-offset: 2px;
+}
+
+@keyframes caregiver-rise {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .caregiver-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .dashboard-module-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .caregiver-header {
+    position: relative;
+    align-items: flex-start !important;
+    padding: 15px 18px !important;
+  }
+
+  .caregiver-header > div:last-child {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .caregiver-header button {
+    padding: 10px 12px !important;
+  }
+
+  .caregiver-main {
+    padding: 22px 16px 38px !important;
+  }
+
+  .caregiver-stats-grid {
+    gap: 11px !important;
+    margin-bottom: 28px !important;
+  }
+
+  .caregiver-stat-card {
+    padding: 17px !important;
+  }
+
+  .caregiver-live-alerts {
+    padding: 16px !important;
+  }
+
+  .caregiver-live-alerts > div > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .caregiver-live-alerts button {
+    margin: 6px 0 0 !important;
+  }
+
+  .dashboard-modules-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .dashboard-module-grid {
+    gap: 10px;
+  }
+
+  .dashboard-module-card {
+    min-height: 130px;
+    gap: 10px;
+    padding: 15px 12px !important;
+  }
+
+  .dashboard-module-icon {
+    width: 40px;
+    height: 40px;
+    flex-basis: 40px;
+  }
+}
+
+@media (max-width: 380px) {
+  .caregiver-stats-grid,
+  .dashboard-module-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caregiver-welcome,
+  .caregiver-stat-card,
+  .caregiver-patient-card,
+  .dashboard-module-card {
+    animation: none !important;
+  }
+
+  .caregiver-header button,
+  .caregiver-stat-card,
+  .caregiver-patient-card,
+  .caregiver-patient-card button,
+  .dashboard-module-card,
+  .dashboard-sidebar > div button {
+    transition: none !important;
+  }
+}

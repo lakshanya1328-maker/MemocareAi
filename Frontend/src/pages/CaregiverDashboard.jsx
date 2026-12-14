@@ -474,6 +474,7 @@ function CaregiverDashboard() {
   if (loading) {
     return (
       <div
+        className="caregiver-dashboard"
         style={{
           minHeight: "100vh",
           display: "flex",
@@ -532,6 +533,7 @@ function CaregiverDashboard() {
       {/* HEADER */}
 
       <header
+        className="caregiver-header"
         style={{
           background: "#ffffff",
           padding: "20px 40px",
@@ -683,6 +685,7 @@ function CaregiverDashboard() {
       {/* MAIN */}
 
       <main
+        className="caregiver-main"
         style={{
           padding:
             "40px",
@@ -701,6 +704,7 @@ function CaregiverDashboard() {
         {/* WELCOME */}
 
         <div
+          className="caregiver-welcome"
           style={{
             marginBottom:
               "30px"
@@ -754,6 +758,7 @@ function CaregiverDashboard() {
         {/* ==================================== */}
 
         <div
+          className={`caregiver-alert-banner${alerts.length > 0 ? " has-alerts" : ""}`}
           style={{
             background:
               alerts.length > 0
@@ -866,6 +871,7 @@ function CaregiverDashboard() {
         {/* SUMMARY CARDS */}
 
         <div
+          className="caregiver-stats-grid"
           style={{
             display:
               "grid",
@@ -884,6 +890,7 @@ function CaregiverDashboard() {
           {/* TOTAL */}
 
           <div
+            className="caregiver-stat-card"
             style={{
               background:
                 "#ffffff",
@@ -932,6 +939,7 @@ function CaregiverDashboard() {
           {/* CONNECTED */}
 
           <div
+            className="caregiver-stat-card"
             style={{
               background:
                 "#ffffff",
@@ -980,6 +988,7 @@ function CaregiverDashboard() {
           {/* PENDING */}
 
           <div
+            className="caregiver-stat-card"
             style={{
               background:
                 "#ffffff",
@@ -1028,6 +1037,7 @@ function CaregiverDashboard() {
           {/* ALERTS */}
 
           <div
+            className={`caregiver-stat-card${alerts.length > 0 ? " has-alerts" : ""}`}
             style={{
               background:
                 alerts.length > 0
@@ -1082,6 +1092,7 @@ function CaregiverDashboard() {
         {/* PATIENTS */}
 
         <h2
+          className="caregiver-section-title"
           style={{
             color:
               "#263640",
@@ -1095,6 +1106,7 @@ function CaregiverDashboard() {
 
         {alerts.filter((alert) => !acknowledgedAlertKeys.includes(getAlertKey(alert))).length > 0 && (
           <section
+            className="caregiver-live-alerts"
             style={{
               background: "#fffaf3",
               border: "1px solid #f5c27d",
@@ -1149,6 +1161,7 @@ function CaregiverDashboard() {
           patients.length === 0 ? (
 
             <div
+              className="caregiver-empty"
               style={{
                 background:
                   "#ffffff",
@@ -1202,6 +1215,7 @@ function CaregiverDashboard() {
           ) : (
 
             <div
+              className="caregiver-patient-grid"
               style={{
                 display:
                   "grid",
@@ -1219,6 +1233,7 @@ function CaregiverDashboard() {
                   (patient, index) => (
 
                     <div
+                      className={`caregiver-patient-card${patient.status === "pending" ? " is-pending" : " is-connected"}`}
                       key={
                         patient.patient_id ||
                         patient._id ||

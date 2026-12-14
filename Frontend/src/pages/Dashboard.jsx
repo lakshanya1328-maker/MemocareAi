@@ -1854,94 +1854,68 @@ function Dashboard() {
 
         {/* QUICK ACTIONS */}
 
-        <section
-          className="dashboard-quick-actions"
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            gap: "15px",
-            paddingBottom: "30px"
-          }}
-        >
-          <button
-            className="premium-button dashboard-action-primary"
-            onClick={() =>
-              navigate("/upload-memory")
-            }
-            style={{
-              border: "none",
-              padding: "15px 25px",
-              borderRadius: "10px",
-              cursor: "pointer",
-              background: "#24756f",
-              color: "white",
-              fontSize: "16px",
-              fontWeight: "bold"
-            }}
-          >
-            <Icon name="upload" /> Upload memories
-          </button>
+        <section className="dashboard-modules">
+          <div className="dashboard-modules-heading">
+            <div>
+              <p>YOUR CARE TOOLS</p>
+              <h2>Explore your modules</h2>
+            </div>
+            <span>Small steps, supported every day</span>
+          </div>
 
-          <button
-            className="dashboard-action-soft"
-            onClick={() =>
-              navigate("/memory-game")
-            }
-            style={{
-              border: "none",
-              padding: "15px 25px",
-              borderRadius: "10px",
-              cursor: "pointer",
-              background: "#fff8e7",
-              color: "#a66b00",
-              fontSize: "16px",
-              fontWeight: "bold"
-            }}
-          >
-            <Icon name="game" /> Memory game
-          </button>
+          <div className="dashboard-module-grid">
+            <button
+              className="dashboard-module-card"
+              onClick={() => navigate("/upload-memory")}
+              type="button"
+            >
+              <span className="dashboard-module-icon"><Icon name="upload" size={24} /></span>
+              <span className="dashboard-module-copy">
+                <strong>Upload memories</strong>
+                <small>Save a moment to revisit</small>
+              </span>
+              <span className="dashboard-module-arrow" aria-hidden="true">↗</span>
+            </button>
 
-          <button
-            className="dashboard-action-soft"
-            onClick={() =>
-              navigate("/ai-assistant")
-            }
-            style={{
-              border: "none",
-              padding: "15px 25px",
-              borderRadius: "10px",
-              cursor: "pointer",
-              background: "#ffffff",
-              color: "#24756f",
-              fontSize: "16px",
-              fontWeight: "bold",
-              boxShadow:
-                "0 4px 12px rgba(0,0,0,0.08)"
-            }}
-          >
-            <Icon name="chat" /> AI assistant
-          </button>
+            <button
+              className="dashboard-module-card"
+              onClick={() => navigate("/memory-game")}
+              type="button"
+            >
+              <span className="dashboard-module-icon"><Icon name="game" size={24} /></span>
+              <span className="dashboard-module-copy">
+                <strong>Memory game</strong>
+                <small>Enjoy a gentle brain exercise</small>
+              </span>
+              <span className="dashboard-module-arrow" aria-hidden="true">↗</span>
+            </button>
 
-          <button
-            className="dashboard-action-soft"
-            onClick={() =>
-              navigate("/voice-assistant")
-            }
-            style={{
-              border: "none",
-              padding: "15px 25px",
-              borderRadius: "10px",
-              cursor: "pointer",
-              background: "#ffffff",
-              color: "#24756f",
-              fontSize: "16px",
-              fontWeight: "bold",
-              boxShadow:
-                "0 4px 12px rgba(0,0,0,0.08)"
-            }}
-          >
-            <Icon name="voice" /> Voice assistant
-          </button>
+            <button
+              className="dashboard-module-card"
+              onClick={() => navigate("/ai-assistant")}
+              type="button"
+            >
+              <span className="dashboard-module-icon"><Icon name="chat" size={24} /></span>
+              <span className="dashboard-module-copy">
+                <strong>AI assistant</strong>
+                <small>Get help with everyday questions</small>
+              </span>
+              <span className="dashboard-module-arrow" aria-hidden="true">↗</span>
+            </button>
+
+            <button
+              className="dashboard-module-card"
+              onClick={() => navigate("/voice-assistant")}
+              type="button"
+            >
+              <span className="dashboard-module-icon"><Icon name="voice" size={24} /></span>
+              <span className="dashboard-module-copy">
+                <strong>Voice assistant</strong>
+                <small>Talk through hands-free support</small>
+              </span>
+              <span className="dashboard-module-arrow" aria-hidden="true">↗</span>
+            </button>
+          </div>
         </section>
       </main>
     </div>
